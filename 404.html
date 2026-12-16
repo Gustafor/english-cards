@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="classic">
+<html lang="ru" data-theme="classic" data-skin="classic">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,13 +10,23 @@
   <title>404 — Карточка заблудилась · English Cards</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%233b6ea5'/%3E%3Crect x='3' y='2' width='10' height='12' fill='%23fffef5'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="/english-cards/apple-touch-icon.png">
-  <link rel="stylesheet" href="/english-cards/css/style.css?v=15">
+  <link rel="stylesheet" href="/english-cards/css/style.css?v=16">
 </head>
 <body class="nf-page">
   <header>
     <h1 class="logo"><a href="/english-cards/">English Cards</a></h1>
     <div class="controls">
       <button id="nf-lang" class="btn small" type="button" title="Переключить на английский" aria-label="EN — Переключить на английский">EN</button>
+      <div class="skin-picker">
+        <button id="skin-toggle" class="btn skin-toggle" type="button" aria-expanded="false" aria-controls="skin-menu">
+          <span id="skin-label">Оболочка</span><span class="skin-sep">:</span> <span id="skin-current">Классика</span>
+        </button>
+        <div id="skin-menu" class="skin-menu hidden" role="group" aria-label="Оболочка страницы">
+          <button type="button" class="btn small skin-option" data-skin="classic" aria-pressed="true">Классика</button>
+          <button type="button" class="btn small skin-option" data-skin="duo" aria-pressed="false">Дуо</button>
+          <button type="button" class="btn small skin-option" data-skin="notebook" aria-pressed="false">Тетрадь</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -78,7 +88,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p class="footer-title">English Cards <span class="version">v1.5</span></p>
+      <p class="footer-title">English Cards <span class="version">v1.6</span></p>
       <p data-nf="footerAbout">Сайт с карточками для изучения английского языка.</p>
       <p><span data-nf="footerAuthorLabel">Автор:</span> <a href="https://github.com/Gustafor" rel="noopener noreferrer">@Gustafor</a></p>
       <p>
@@ -89,6 +99,7 @@
     </div>
   </footer>
 
-  <script src="/english-cards/js/notfound.js?v=15"></script>
+  <script src="/english-cards/js/skins.js?v=16"></script>
+  <script src="/english-cards/js/notfound.js?v=16"></script>
 </body>
 </html>

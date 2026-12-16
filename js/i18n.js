@@ -43,6 +43,11 @@ const I18N = {
     srsSummary: (ok, fail, total, min) =>
       `Сессия завершена!\nВерно: ${ok} · Ошибок: ${fail}\nКарточек: ${total} · Время: ${min} мин.`,
     nothingDue: "На сегодня всё повторено. Следующая карточка — позже.",
+    retryMistakes: (n) => `Повторить ошибки (${n})`,
+    sessionProgress: "Прогресс сессии",
+    textSizeLabel: "Размер текста",
+    textSmaller: "Уменьшить текст",
+    textLarger: "Увеличить текст",
     warnings: (files) => `Не удалось прочитать файлы: ${files}. Остальные колоды работают.`,
     deckEmpty: "В колоде пока нет карточек.",
     noMatches: "Ничего не найдено. Измени поиск или фильтр.",
@@ -119,6 +124,11 @@ const I18N = {
     srsSummary: (ok, fail, total, min) =>
       `Session complete!\nCorrect: ${ok} · Mistakes: ${fail}\nCards: ${total} · Time: ${min} min`,
     nothingDue: "All done for today. The next card is due later.",
+    retryMistakes: (n) => `Review mistakes (${n})`,
+    sessionProgress: "Session progress",
+    textSizeLabel: "Text size",
+    textSmaller: "Decrease text",
+    textLarger: "Increase text",
     warnings: (files) => `Could not read: ${files}. The other decks still work.`,
     deckEmpty: "This deck has no cards yet.",
     noMatches: "Nothing found. Change the search or filter.",

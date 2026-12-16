@@ -26,6 +26,7 @@
     lang: pick(storeGet("ec.lang"), ["ru", "en"], "ru"),
     theme: pick(storeGet("ec.theme"), THEMES, "classic"),
     font: pick(storeGet("ec.font"), FONTS, "pixelify"),
+    skin: window.EC_SKINS ? window.EC_SKINS.get() : "classic",
   };
 
   const T = {
@@ -127,6 +128,7 @@
     flipBtn.textContent = flipped ? dict.unflip : dict.flip;
     flipBtn.setAttribute("aria-pressed", flipped ? "true" : "false");
     quip.textContent = currentQuip();
+    if (window.EC_SKINS) window.EC_SKINS.renderUI();
   }
 
   function toggleFlip() {
@@ -152,7 +154,21 @@
     renderTexts();
   });
 
-  document.documentElement.dataset.theme = state.theme;
-  document.documentElement.dataset.font = state.font;
+  document.addEventListener("ec:skinchange", (event) => {
+    state.skin = event.detail.skin;
+    document.documentElement.dataset.theme = state.skin === "classic"
+      ? state.theme
+      : "classic";
+    document.documentElement.dataset.font = state.skin === "classic"
+      ? state.font
+      : "skin";
+  });
+
+  document.documentElement.dataset.theme = state.skin === "classic"
+    ? state.theme
+    : "classic";
+  document.documentElement.dataset.font = state.skin === "classic"
+    ? state.font
+    : "skin";
   renderTexts();
 })();

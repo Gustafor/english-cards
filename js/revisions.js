@@ -33,6 +33,7 @@ const state = {
   lang: pick(storeGet("ec.lang"), ["ru", "en"], "ru"),
   theme: pick(storeGet("ec.theme"), THEMES, "classic"),
   font: pick(storeGet("ec.font"), FONTS, "pixelify"),
+  skin: window.EC_SKINS ? window.EC_SKINS.get() : "classic",
 };
 
 const UI = {
@@ -72,9 +73,59 @@ const UI = {
 
 const RELEASES = [
   {
-    version: "1.5",
+    version: "1.6",
     date: "2026-12-16",
     current: true,
+    title: {
+      ru: "Две оболочки, прогресс-бар и повтор ошибок",
+      en: "Two shells, a progress bar and mistake review",
+    },
+    items: {
+      ru: [
+        "Две новые оболочки страницы. «Дуо» — светлая, круглая, зелёная, с игровыми кнопками и оригинальным персонажем-карточкой; вдохновлена стилистикой Duolingo, но не копирует её логотип, шрифты и маскота. «Тетрадь» — бумажный разворот с рукописным шрифтом, линиями, скотчем и чернильными акцентами.",
+        "Переключатель «Оболочка» в шапке меняет оформление и раскладку целиком: карточки колод, кнопки, прогресс, экран занятия, викторину, историю версий и 404. Выбор хранится в ec.skin; классический пиксельный вид остаётся доступен.",
+        "На экране итогов SRS появилась кнопка «Повторить ошибки (N)»: она запускает новую сессию только с карточками, где были ошибки в этой сессии, не начиная всю колоду.",
+        "Добавлен прогресс-бар сессии для SRS и викторины: видно, сколько уже пройдено; он обновляется после каждого ответа и доступен скринридеру.",
+        "Добавлены кнопки A−/A+ для размера текста карточки и вопроса викторины: 5 ступеней, выбор хранится в ec.textSize.",
+        "Оболочки и новые элементы адаптированы под 320/375 px; проверены контраст, клавиатура, prefers-reduced-motion, CSP и отсутствие внешних запросов. Версия 1.6.",
+      ],
+      en: [
+        "Two new page shells. “Duo” is light, rounded and green, with game-like buttons and an original card character; it is inspired by Duolingo's style but does not copy its logo, fonts or mascot. “Notebook” is a paper spread with handwriting, ruled lines, tape and ink accents.",
+        "The “Shell” switcher in the header changes the entire look and layout: deck cards, buttons, progress, the lesson screen, the quiz, version history and 404. The choice is stored in ec.skin; the classic pixel look remains available.",
+        "The SRS summary now has a “Review mistakes (N)” button: it starts a new session with only the cards missed in this session, instead of replaying the whole deck.",
+        "Added a session progress bar for SRS and the quiz: it shows how far you have progressed, updates after every answer and is available to screen readers.",
+        "Added A−/A+ controls for card and quiz question text size: 5 steps, stored in ec.textSize.",
+        "The shells and new controls are adapted for 320/375 px; contrast, keyboard access, prefers-reduced-motion, CSP and zero external requests were checked. Version 1.6.",
+      ],
+    },
+  },
+  {
+    version: "1.7",
+    planned: true,
+    title: {
+      ru: "План: 5 корзин и ожившие ответы",
+      en: "Plan: 5 baskets and lively answers",
+    },
+    items: {
+      ru: [
+        "Это предложение и план на будущее, а не реализованная версия: состав и сроки ещё обсуждаются.",
+        "5 анимированных корзин SRS в «Общей колоде»: корзина №1 собирает ошибки со всех тренировок, остальные — карточки по срокам повторения; после ответа карточка красиво перелетает в нужную корзину. Для каждой колоды отдельно — быстрый повтор только её ошибочных карт.",
+        "Анимации за ответы в викторине: персонаж прыгает или идёт вперёд за правильный ответ и реагирует на ошибку; серия верных ответов. Варианты исполнения (пиксельные спрайты, Lottie/Rive, короткие видео) разобраны в отдельном плане проекта и ещё обсуждаются.",
+        "Оставшиеся лёгкие улучшения: свайпы в режиме «Листать», озвучка английской фразы системным голосом и запоминание направления перевода.",
+        "Статус: план-предложение, не реализовано.",
+      ],
+      en: [
+        "This is a proposal and a future plan, not a released version: scope and timing are still under discussion.",
+        "5 animated SRS baskets in the All cards deck: basket #1 collects mistakes from every training, the others hold cards by review interval; after an answer the card flies neatly into the right basket. Each deck also gets a quick review of just its own missed cards.",
+        "Quiz answer animations: a character jumps or walks forward for a correct answer and reacts to a mistake; a correct streak. Implementation options (pixel sprites, Lottie/Rive, short videos) are explored in a separate project plan and are still under discussion.",
+        "Remaining lightweight improvements: swipe navigation in Browse, spoken English phrases via a system voice, and a remembered translation direction.",
+        "Status: proposal only, not implemented.",
+      ],
+    },
+  },
+  {
+    version: "1.5",
+    date: "2026-12-16",
     title: {
       ru: "Бонусная тренировка, @Gustafor и новая 404",
       en: "Bonus training, @Gustafor and a new 404",
@@ -97,30 +148,6 @@ const RELEASES = [
         "Home counters are now accurate: “today” = review + new cards within the limit; review, new and the limit cap are shown separately; the overall summary respects the limit and updates when it changes.",
         "Verified the boxes and quiz logic: 5 boxes, 1/1/2/3/3-day intervals, mistake retry at the end of a session, quiz records and results. The rules work correctly and the displayed numbers agree.",
         "Version 1.5.",
-      ],
-    },
-  },
-  {
-    version: "1.6",
-    planned: true,
-    title: {
-      ru: "План: 5 анимированных корзин и ожившие ответы",
-      en: "Plan: 5 animated baskets and lively answers",
-    },
-    items: {
-      ru: [
-        "Это предложение и план на будущее, а не реализованная версия: состав и сроки ещё обсуждаются.",
-        "5 анимированных корзин SRS в «Общей колоде»: корзина №1 собирает ошибки со всех тренировок, остальные — карточки по срокам повторения; после ответа карточка красиво перелетает в нужную корзину. Для каждой колоды отдельно — быстрый повтор только её ошибочных карт.",
-        "Анимации за ответы в викторине: персонаж прыгает или идёт вперёд за правильный ответ и реагирует на ошибку; серия верных ответов и прогресс-бар. Варианты исполнения (пиксельные спрайты, Lottie/Rive, короткие видео) разобраны в отдельном плане проекта и ещё обсуждаются.",
-        "Лёгкие улучшения (быстро, полезно, без внешних зависимостей): свайпы в режиме «Листать», озвучка английской фразы системным голосом, запоминание направления перевода, кнопка «Повторить ошибки» на итогах сессии, пиксельный прогресс-бар сессии, размер текста карточки A−/A+.",
-        "Статус: план-предложение, не реализовано.",
-      ],
-      en: [
-        "This is a proposal and a future plan, not a released version: scope and timing are still under discussion.",
-        "5 animated SRS baskets in the All cards deck: basket #1 collects mistakes from every training, the others hold cards by review interval; after an answer the card flies neatly into the right basket. Each deck also gets a quick review of just its own missed cards.",
-        "Quiz answer animations: a character jumps or walks forward for a correct answer and reacts to a mistake; a correct streak and a progress bar. Implementation options (pixel sprites, Lottie/Rive, short videos) are explored in a separate project plan and are still under discussion.",
-        "Lightweight improvements (quick, useful, no external dependencies): swipe navigation in Browse, spoken English phrases via a system voice, remembered translation direction, a “Retry mistakes” button on the session summary, a pixel progress bar for a session, and card text size A−/A+.",
-        "Status: proposal only, not implemented.",
       ],
     },
   },
@@ -264,11 +291,15 @@ const $ = (id) => document.getElementById(id);
 const text = (key) => UI[state.lang][key];
 
 function applyTheme() {
-  document.documentElement.dataset.theme = state.theme;
+  document.documentElement.dataset.theme = state.skin === "classic"
+    ? state.theme
+    : "classic";
   $("theme-select").value = state.theme;
 }
 function applyFont() {
-  document.documentElement.dataset.font = state.font;
+  document.documentElement.dataset.font = state.skin === "classic"
+    ? state.font
+    : "skin";
   $("font-select").value = state.font;
 }
 
@@ -293,6 +324,7 @@ function render() {
   $("footer-home").textContent = text("home");
   $("footer-revisions").textContent = text("revisions");
   $("rev-version").textContent = "v" + RELEASES[0].version;
+  if (window.EC_SKINS) window.EC_SKINS.renderUI();
 
   const timeline = $("timeline");
   timeline.setAttribute("aria-label", text("timelineLabel"));
@@ -362,6 +394,11 @@ $("theme-select").addEventListener("change", (event) => {
 $("font-select").addEventListener("change", (event) => {
   state.font = event.target.value;
   storeSet("ec.font", state.font);
+  applyFont();
+});
+document.addEventListener("ec:skinchange", (event) => {
+  state.skin = event.detail.skin;
+  applyTheme();
   applyFont();
 });
 $("lang-toggle").addEventListener("click", () => {

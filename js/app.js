@@ -6,9 +6,12 @@ const MAX_BOX = 5;
 const PROGRESS_KEY = "ec.srs.cards";
 const MIGRATION_KEY = "ec.srs.version";
 const NEW_LIMIT_KEY = "ec.newLimit";
+const TEXT_SIZE_KEY = "ec.textSize";
+const TEXT_SIZE_DEFAULT = 2;
+const TEXT_SIZE_STEPS = 5;
 const QUIZ_BEST_KEY = "ec.quiz.best";
 const QUIZ_SIZE = 10; // вопросов за один раунд викторины
-const APP_VERSION = "1.5";
+const APP_VERSION = "1.6";
 const THEMES = [
   "classic", "dark", "forest", "sunset", "neon",
   "ocean", "sakura", "gameboy", "plum", "sky",
@@ -48,10 +51,21 @@ function storeRemove(key) {
   }
 }
 
+function readTextSize() {
+  const raw = storeGet(TEXT_SIZE_KEY);
+  if (raw === null) return TEXT_SIZE_DEFAULT;
+  const value = Number(raw);
+  return Number.isInteger(value) && value >= 0 && value < TEXT_SIZE_STEPS
+    ? value
+    : TEXT_SIZE_DEFAULT;
+}
+
 const state = {
   lang: pick(storeGet("ec.lang"), ["ru", "en"], "ru"),
   theme: pick(storeGet("ec.theme"), THEMES, "classic"),
   font: pick(storeGet("ec.font"), FONTS, "pixelify"),
+  skin: window.EC_SKINS ? window.EC_SKINS.get() : "classic",
+  textSize: readTextSize(),
   decks: [],
   allCards: [],
   deckNumbers: new Map(),
@@ -73,7 +87,7 @@ const state = {
   flipped: false,
   sessionDone: false,
   srsEmpty: false,
-  session: { ok: 0, fail: 0, start: 0, answered: new Set() },
+  session: { ok: 0, fail: 0, start: 0, answered: new Set(), mistakes: new Set() },
   undo: null,
   search: "",
   block: "all",
@@ -229,14 +243,32 @@ function saveProgress() {
 
 /* ============ Оформление и язык ============ */
 function applyTheme() {
-  document.documentElement.dataset.theme = state.theme;
+  const classical = state.skin === "classic";
+  document.documentElement.dataset.theme = classical ? state.theme : "classic";
   const select = $("theme-select");
   if (select) select.value = state.theme;
 }
 function applyFont() {
-  document.documentElement.dataset.font = state.font;
+  const classical = state.skin === "classic";
+  document.documentElement.dataset.font = classical ? state.font : "skin";
   const select = $("font-select");
   if (select) select.value = state.font;
+}
+
+function applyTextSize() {
+  document.documentElement.dataset.textSize = String(state.textSize);
+  const smaller = $("text-smaller");
+  const larger = $("text-larger");
+  if (smaller) {
+    smaller.disabled = state.textSize <= 0;
+    smaller.title = t("textSmaller");
+    smaller.setAttribute("aria-label", t("textSmaller"));
+  }
+  if (larger) {
+    larger.disabled = state.textSize >= TEXT_SIZE_STEPS - 1;
+    larger.title = t("textLarger");
+    larger.setAttribute("aria-label", t("textLarger"));
+  }
 }
 
 function applyLang() {
@@ -260,11 +292,14 @@ function applyLang() {
   $("card-search").setAttribute("aria-label", t("searchPlaceholder"));
   $("block-filter").setAttribute("aria-label", t("allBlocks"));
   $("direction-toggle").title = t("directionLabel");
+  $("text-size").setAttribute("aria-label", t("textSizeLabel"));
   $("btn-back").title = t("backLabel");
   $("btn-back").setAttribute("aria-label", t("backLabel"));
   $("btn-prev").setAttribute("aria-label", t("prevLabel"));
   $("btn-next").setAttribute("aria-label", t("nextLabel"));
 
+  applyTextSize();
+  if (window.EC_SKINS) window.EC_SKINS.renderUI();
   if (state.deckId) buildBlockFilter();
   renderWarnings();
   renderHome();
@@ -546,8 +581,10 @@ function buildSrsQueue(cards, forceAll) {
   return [...shuffleArr(due), ...(limit === Infinity ? newPart : newPart.slice(0, limit))];
 }
 
-function startSRS(deckId, forceAll) {
-  const cards = getDeckCards(deckId);
+function startSRS(deckId, forceAll, presetCards) {
+  const cards = presetCards && presetCards.length
+    ? uniqueCards(presetCards)
+    : getDeckCards(deckId);
   if (!cards.length) return;
 
   state.mode = "srs";
@@ -564,7 +601,13 @@ function startSRS(deckId, forceAll) {
   state.undo = null;
   state.sessionDone = false;
   state.srsEmpty = false;
-  state.session = { ok: 0, fail: 0, start: Date.now(), answered: new Set() };
+  state.session = {
+    ok: 0,
+    fail: 0,
+    start: Date.now(),
+    answered: new Set(),
+    mistakes: new Set(),
+  };
 
   state.queue = buildSrsQueue(cards, forceAll);
   if (!state.queue.length) state.srsEmpty = true;
@@ -572,6 +615,14 @@ function startSRS(deckId, forceAll) {
   showScreen("cards");
   renderCard();
   $("card").focus({ preventScroll: true });
+}
+
+function retrySessionMistakes() {
+  const mistakes = state.session.mistakes;
+  if (!mistakes || !mistakes.size) return;
+  const cards = uniqueCards(state.deckCards).filter((card) => mistakes.has(card.id));
+  if (!cards.length) return;
+  startSRS(state.deckId, true, cards);
 }
 
 /* ============ Карточка ============ */
@@ -588,11 +639,51 @@ function renderBoxes(box) {
   });
 }
 
+function updateSessionProgress() {
+  const bar = $("session-progress");
+  if (!bar) return;
+
+  let visible = false;
+  let percent = 0;
+
+  if (state.mode === "quiz" && state.quiz) {
+    const total = state.quiz.total || 0;
+    const done = state.quiz.done
+      ? total
+      : state.quiz.index + (state.quiz.answered ? 1 : 0);
+    visible = total > 0;
+    percent = total > 0 ? (done / total) * 100 : 0;
+  } else if (state.mode === "srs") {
+    if (state.sessionDone) {
+      visible = true;
+      percent = 100;
+    } else if (!state.srsEmpty) {
+      const answered = state.session.answered.size;
+      const total = answered + state.queue.length + state.tail.length;
+      if (total > 0) {
+        visible = true;
+        percent = (answered / total) * 100;
+      }
+    }
+  }
+
+  bar.classList.toggle("hidden", !visible);
+  if (!visible) return;
+
+  const value = Math.max(0, Math.min(100, Math.round(percent)));
+  bar.value = value;
+  bar.setAttribute("aria-label", t("sessionProgress"));
+  bar.setAttribute("aria-valuetext", `${value}%`);
+}
+
 function syncModeUI() {
   const srs = state.mode === "srs";
   const quiz = state.mode === "quiz";
   const card = currentCard();
   const finished = srs && (state.sessionDone || state.srsEmpty);
+  const mistakes = srs && finished && state.session.mistakes
+    ? state.session.mistakes.size
+    : 0;
 
   $("browse-tools").classList.toggle("hidden", srs || quiz);
   $("shuffle-btn").classList.toggle("hidden", srs || quiz);
@@ -603,12 +694,17 @@ function syncModeUI() {
   $("box-indicator").classList.toggle("hidden", !srs || finished || !card);
   $("btn-undo").classList.toggle("hidden", !state.undo);
 
+  const retryBtn = $("btn-retry-mistakes");
+  retryBtn.classList.toggle("hidden", mistakes === 0);
+  if (mistakes > 0) retryBtn.textContent = t("retryMistakes", mistakes);
+
   $("card").classList.toggle("hidden", quiz);
   $("quiz-panel").classList.toggle("hidden", !quiz);
   $("quiz-hint").classList.toggle("hidden", !quiz);
   $("cards-hint").classList.toggle("hidden", quiz);
   const q = state.quiz;
   $("btn-quiz-next").classList.toggle("hidden", !quiz || !q || !(q.answered || q.done));
+  updateSessionProgress();
 }
 
 function updateCardAria(card) {
@@ -744,6 +840,7 @@ function srsAnswer(ok) {
       fail: state.session.fail,
       start: state.session.start,
       answered: new Set(state.session.answered),
+      mistakes: new Set(state.session.mistakes),
     },
     sessionDone: state.sessionDone,
     srsEmpty: state.srsEmpty,
@@ -760,6 +857,7 @@ function srsAnswer(ok) {
     rec.box = 1;
     rec.fail += 1;
     state.session.fail += 1;
+    state.session.mistakes.add(card.id);
     if (!state.tailPhase) state.tail.push(card);
   }
   rec.due = addDays(today, INTERVALS[rec.box - 1]);
@@ -1036,6 +1134,24 @@ function bindEvents() {
   $("btn-know").addEventListener("click", () => srsAnswer(true));
   $("btn-dont").addEventListener("click", () => srsAnswer(false));
   $("btn-undo").addEventListener("click", undoAnswer);
+  $("btn-retry-mistakes").addEventListener("click", retrySessionMistakes);
+
+  $("text-smaller").addEventListener("click", () => {
+    state.textSize = Math.max(0, state.textSize - 1);
+    storeSet(TEXT_SIZE_KEY, String(state.textSize));
+    applyTextSize();
+  });
+  $("text-larger").addEventListener("click", () => {
+    state.textSize = Math.min(TEXT_SIZE_STEPS - 1, state.textSize + 1);
+    storeSet(TEXT_SIZE_KEY, String(state.textSize));
+    applyTextSize();
+  });
+
+  document.addEventListener("ec:skinchange", (event) => {
+    state.skin = event.detail.skin;
+    applyTheme();
+    applyFont();
+  });
 
   $("btn-back").addEventListener("click", () => {
     state.mode = "browse";
@@ -1256,6 +1372,7 @@ async function init() {
   state.quizBest = loadQuizBest();
   applyTheme();
   applyFont();
+  applyTextSize();
   bindEvents();
   bindKeyboard();
   applyLang();
