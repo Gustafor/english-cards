@@ -1,0 +1,1139 @@
+{
+  "version": "1.3",
+  "decks": [
+    {
+      "id": "drill-01",
+      "title": "Тренировка №1: 20 главных действий с предметами",
+      "number": 1,
+      "subtitle": "20 главных действий с предметами",
+      "cards": [
+        {
+          "id": "w-c5ce97e9fae010dc",
+          "legacy_id": "drill-01-001",
+          "code": "A-01",
+          "block": "A",
+          "deck": "drill-01",
+          "en": "Pick it up",
+          "ru": "Подними / возьми это"
+        },
+        {
+          "id": "w-0b0c22f5861a4a85",
+          "legacy_id": "drill-01-002",
+          "code": "A-02",
+          "block": "A",
+          "deck": "drill-01",
+          "en": "Put it down on the table",
+          "ru": "Положи / поставь это на стол"
+        },
+        {
+          "id": "w-d23b16805ebfc915",
+          "legacy_id": "drill-01-003",
+          "code": "A-03",
+          "block": "A",
+          "deck": "drill-01",
+          "en": "Move it aside",
+          "ru": "Отодвинь это в сторону"
+        },
+        {
+          "id": "w-ad4620d6833a119b",
+          "legacy_id": "drill-01-004",
+          "code": "A-04",
+          "block": "A",
+          "deck": "drill-01",
+          "en": "Move it over here",
+          "ru": "Передвинь / переставь это сюда"
+        },
+        {
+          "id": "w-83183ac7e3723454",
+          "legacy_id": "drill-01-005",
+          "code": "A-05",
+          "block": "A",
+          "deck": "drill-01",
+          "en": "Put it in",
+          "ru": "Положи это внутрь"
+        },
+        {
+          "id": "w-02190678640a65ed",
+          "legacy_id": "drill-01-006",
+          "code": "A-06",
+          "block": "A",
+          "deck": "drill-01",
+          "en": "Take it out",
+          "ru": "Достань / вынь это"
+        },
+        {
+          "id": "w-eb354baaa11481de",
+          "legacy_id": "drill-01-007",
+          "code": "A-07",
+          "block": "A",
+          "deck": "drill-01",
+          "en": "Give it to me",
+          "ru": "Дай это мне"
+        },
+        {
+          "id": "w-42c5bfb3923efd92",
+          "legacy_id": "drill-01-008",
+          "code": "A-08",
+          "block": "A",
+          "deck": "drill-01",
+          "en": "Lift it up",
+          "ru": "Подними это вверх"
+        },
+        {
+          "id": "w-f56cb26423826d6e",
+          "legacy_id": "drill-01-009",
+          "code": "A-09",
+          "block": "A",
+          "deck": "drill-01",
+          "en": "Lower it slowly",
+          "ru": "Медленно опусти это"
+        },
+        {
+          "id": "w-d1405efe0916f902",
+          "legacy_id": "drill-01-010",
+          "code": "A-10",
+          "block": "A",
+          "deck": "drill-01",
+          "en": "Tilt it slightly",
+          "ru": "Слегка наклони это"
+        },
+        {
+          "id": "w-0b7628a74e190530",
+          "legacy_id": "drill-01-011",
+          "code": "A-11",
+          "block": "A",
+          "deck": "drill-01",
+          "en": "Keep it upright",
+          "ru": "Держи это вертикально"
+        },
+        {
+          "id": "w-70aca19c0b698f0b",
+          "legacy_id": "drill-01-012",
+          "code": "A-12",
+          "block": "A",
+          "deck": "drill-01",
+          "en": "Bring it closer",
+          "ru": "Поднеси это ближе"
+        },
+        {
+          "id": "w-f356546897f679c4",
+          "legacy_id": "drill-01-013",
+          "code": "A-13",
+          "block": "A",
+          "deck": "drill-01",
+          "en": "Move it farther away",
+          "ru": "Отодвинь / отнеси это дальше"
+        },
+        {
+          "id": "w-e8e81513502f8bde",
+          "legacy_id": "drill-01-014",
+          "code": "A-14",
+          "block": "A",
+          "deck": "drill-01",
+          "en": "Turn it around",
+          "ru": "Разверни / поверни это"
+        },
+        {
+          "id": "w-60573f0e6e71a3ee",
+          "legacy_id": "drill-01-015",
+          "code": "A-15",
+          "block": "A",
+          "deck": "drill-01",
+          "en": "Give it a good shake",
+          "ru": "Хорошенько встряхни это"
+        },
+        {
+          "id": "w-4698c525fca9b025",
+          "legacy_id": "drill-01-016",
+          "code": "A-16",
+          "block": "A",
+          "deck": "drill-01",
+          "en": "Be careful! Don’t drop it",
+          "ru": "Осторожно! Не урони это"
+        },
+        {
+          "id": "w-6c67ab3ecf63f37e",
+          "legacy_id": "drill-01-017",
+          "code": "A-17",
+          "block": "A",
+          "deck": "drill-01",
+          "en": "Carry it carefully",
+          "ru": "Неси это осторожно"
+        },
+        {
+          "id": "w-44bff9fc7e3a96dc",
+          "legacy_id": "drill-01-018",
+          "code": "A-18",
+          "block": "A",
+          "deck": "drill-01",
+          "en": "Set it down gently",
+          "ru": "Аккуратно положи / поставь это"
+        },
+        {
+          "id": "w-714d22206431f8c4",
+          "legacy_id": "drill-01-019",
+          "code": "A-19",
+          "block": "A",
+          "deck": "drill-01",
+          "en": "Turn it upside down",
+          "ru": "Переверни это вверх дном"
+        },
+        {
+          "id": "w-c34a85084af6c0cb",
+          "legacy_id": "drill-01-020",
+          "code": "A-20",
+          "block": "A",
+          "deck": "drill-01",
+          "en": "Leave it there",
+          "ru": "Оставь это там"
+        },
+        {
+          "id": "w-0bcc126fef1fdab3",
+          "legacy_id": "drill-01-021",
+          "code": "B-01",
+          "block": "B",
+          "deck": "drill-01",
+          "en": "Pick up the phone",
+          "ru": "Подними / возьми телефон"
+        },
+        {
+          "id": "w-c3521a93def8df24",
+          "legacy_id": "drill-01-022",
+          "code": "B-02",
+          "block": "B",
+          "deck": "drill-01",
+          "en": "Put the cup down on the table",
+          "ru": "Поставь чашку на стол"
+        },
+        {
+          "id": "w-2edaf46e0e9c1a81",
+          "legacy_id": "drill-01-023",
+          "code": "B-03",
+          "block": "B",
+          "deck": "drill-01",
+          "en": "Move the book aside",
+          "ru": "Отодвинь книгу в сторону"
+        },
+        {
+          "id": "w-04c62e856e774c65",
+          "legacy_id": "drill-01-024",
+          "code": "B-04",
+          "block": "B",
+          "deck": "drill-01",
+          "en": "Move the box over here",
+          "ru": "Перед-нь / перес-вь коробку сюда"
+        },
+        {
+          "id": "w-4308782a3ae905d5",
+          "legacy_id": "drill-01-025",
+          "code": "B-05",
+          "block": "B",
+          "deck": "drill-01",
+          "en": "Put the key in your pocket",
+          "ru": "Положи ключ в карман"
+        },
+        {
+          "id": "w-8b97eed60bd1b56e",
+          "legacy_id": "drill-01-026",
+          "code": "B-06",
+          "block": "B",
+          "deck": "drill-01",
+          "en": "Take the key out of your pocket",
+          "ru": "Достань ключ из кармана"
+        },
+        {
+          "id": "w-e79b27adfd14aaac",
+          "legacy_id": "drill-01-027",
+          "code": "B-07",
+          "block": "B",
+          "deck": "drill-01",
+          "en": "Give me the pen",
+          "ru": "Дай мне ручку"
+        },
+        {
+          "id": "w-f1e9c1910c52b646",
+          "legacy_id": "drill-01-028",
+          "code": "B-08",
+          "block": "B",
+          "deck": "drill-01",
+          "en": "Lift the box up",
+          "ru": "Подними коробку вверх"
+        },
+        {
+          "id": "w-9605aba5c40ae939",
+          "legacy_id": "drill-01-029",
+          "code": "B-09",
+          "block": "B",
+          "deck": "drill-01",
+          "en": "Lower the box slowly",
+          "ru": "Медленно опусти коробку"
+        },
+        {
+          "id": "w-a3b587c0ab42b179",
+          "legacy_id": "drill-01-030",
+          "code": "B-10",
+          "block": "B",
+          "deck": "drill-01",
+          "en": "Tilt the bottle slightly",
+          "ru": "Слегка наклони бутылку"
+        },
+        {
+          "id": "w-e6dca8bdd6948c56",
+          "legacy_id": "drill-01-031",
+          "code": "B-11",
+          "block": "B",
+          "deck": "drill-01",
+          "en": "Keep the bottle upright",
+          "ru": "Держи бутылку вертикально"
+        },
+        {
+          "id": "w-b5e26bf6e950f862",
+          "legacy_id": "drill-01-032",
+          "code": "B-12",
+          "block": "B",
+          "deck": "drill-01",
+          "en": "Bring the phone closer",
+          "ru": "Поднеси телефон ближе"
+        },
+        {
+          "id": "w-b96f24d1cacd2663",
+          "legacy_id": "drill-01-033",
+          "code": "B-13",
+          "block": "B",
+          "deck": "drill-01",
+          "en": "Move the phone farther away",
+          "ru": "Отод-нь / отнеси тел. подальше"
+        },
+        {
+          "id": "w-f8b4b41dc4e47dce",
+          "legacy_id": "drill-01-034",
+          "code": "B-14",
+          "block": "B",
+          "deck": "drill-01",
+          "en": "Turn the phone around",
+          "ru": "Разверни телефон"
+        },
+        {
+          "id": "w-cc227917cabbd547",
+          "legacy_id": "drill-01-035",
+          "code": "B-15",
+          "block": "B",
+          "deck": "drill-01",
+          "en": "Give the bottle a good shake",
+          "ru": "Хорошенько встряхни бутылку"
+        },
+        {
+          "id": "w-650e90f243b15c93",
+          "legacy_id": "drill-01-036",
+          "code": "B-16",
+          "block": "B",
+          "deck": "drill-01",
+          "en": "Be careful! Don’t drop the glass",
+          "ru": "Осторожно! Не урони стакан"
+        },
+        {
+          "id": "w-2a45ac3795ef22f8",
+          "legacy_id": "drill-01-037",
+          "code": "B-17",
+          "block": "B",
+          "deck": "drill-01",
+          "en": "Carry the laptop carefully",
+          "ru": "Неси ноутбук осторожно"
+        },
+        {
+          "id": "w-3b3a0ad83d16922c",
+          "legacy_id": "drill-01-038",
+          "code": "B-18",
+          "block": "B",
+          "deck": "drill-01",
+          "en": "Set the plate down gently",
+          "ru": "Аккуратно поставь тарелку"
+        },
+        {
+          "id": "w-860db908736b7212",
+          "legacy_id": "drill-01-039",
+          "code": "B-19",
+          "block": "B",
+          "deck": "drill-01",
+          "en": "Turn the cup upside down",
+          "ru": "Переверни чашку вверх дном"
+        },
+        {
+          "id": "w-b9522deb1d498e31",
+          "legacy_id": "drill-01-040",
+          "code": "B-20",
+          "block": "B",
+          "deck": "drill-01",
+          "en": "Leave the keys there",
+          "ru": "Оставь ключи там"
+        }
+      ]
+    },
+    {
+      "id": "drill-02",
+      "title": "Тренировка №2: \"Приключения Чашки\" упражнение",
+      "number": 2,
+      "subtitle": "\"Приключения Чашки\" упражнение",
+      "cards": [
+        {
+          "id": "w-089b251f66b27305",
+          "legacy_id": "drill-02-001",
+          "code": "A-01",
+          "block": "A",
+          "deck": "drill-02",
+          "en": "Pick up the cup",
+          "ru": "Возьми чашку"
+        },
+        {
+          "id": "w-c3521a93def8df24",
+          "legacy_id": "drill-02-002",
+          "code": "A-02",
+          "block": "A",
+          "deck": "drill-02",
+          "en": "Put the cup down on the table",
+          "ru": "Поставь чашку на стол"
+        },
+        {
+          "id": "w-fd98489fb3a8130e",
+          "legacy_id": "drill-02-003",
+          "code": "A-03",
+          "block": "A",
+          "deck": "drill-02",
+          "en": "Turn the cup around",
+          "ru": "Поверни чашку другой стороной"
+        },
+        {
+          "id": "w-ce7c71bf6cfd6f00",
+          "legacy_id": "drill-02-004",
+          "code": "A-04",
+          "block": "A",
+          "deck": "drill-02",
+          "en": "Move the cup aside",
+          "ru": "Отодвинь чашку в сторону"
+        },
+        {
+          "id": "w-ea74e45c6ca8305d",
+          "legacy_id": "drill-02-005",
+          "code": "A-05",
+          "block": "A",
+          "deck": "drill-02",
+          "en": "Move the cup over here",
+          "ru": "Переставь чашку сюда"
+        },
+        {
+          "id": "w-20d9df85cb20acc9",
+          "legacy_id": "drill-02-006",
+          "code": "A-06",
+          "block": "A",
+          "deck": "drill-02",
+          "en": "Put the cup in the cabinet",
+          "ru": "Поставь чашку в шкаф"
+        },
+        {
+          "id": "w-c314ab8be1ce5d30",
+          "legacy_id": "drill-02-007",
+          "code": "A-07",
+          "block": "A",
+          "deck": "drill-02",
+          "en": "Take it out of the cabinet",
+          "ru": "Достань её из шкафа"
+        },
+        {
+          "id": "w-b958c923b6a7e5a7",
+          "legacy_id": "drill-02-008",
+          "code": "A-08",
+          "block": "A",
+          "deck": "drill-02",
+          "en": "Give the cup to me",
+          "ru": "Дай чашку мне"
+        },
+        {
+          "id": "w-e5962df9c626e5d3",
+          "legacy_id": "drill-02-009",
+          "code": "A-09",
+          "block": "A",
+          "deck": "drill-02",
+          "en": "Hold the cup by the handle",
+          "ru": "Держи чашку за ручку"
+        },
+        {
+          "id": "w-c40f8c3d2c9b88a1",
+          "legacy_id": "drill-02-010",
+          "code": "A-10",
+          "block": "A",
+          "deck": "drill-02",
+          "en": "Lift the cup up",
+          "ru": "Подними чашку"
+        },
+        {
+          "id": "w-fc762aa7a81d4de7",
+          "legacy_id": "drill-02-011",
+          "code": "A-11",
+          "block": "A",
+          "deck": "drill-02",
+          "en": "Lower the cup slowly",
+          "ru": "Медленно опусти чашку"
+        },
+        {
+          "id": "w-ed277e1b64fb4f25",
+          "legacy_id": "drill-02-012",
+          "code": "A-12",
+          "block": "A",
+          "deck": "drill-02",
+          "en": "Tilt the cup slightly",
+          "ru": "Слегка наклони чашку"
+        },
+        {
+          "id": "w-dc5c5fdb0141424e",
+          "legacy_id": "drill-02-013",
+          "code": "A-13",
+          "block": "A",
+          "deck": "drill-02",
+          "en": "Don’t spill the drink",
+          "ru": "Не пролей напиток"
+        },
+        {
+          "id": "w-710d25e0d7d550fd",
+          "legacy_id": "drill-02-014",
+          "code": "A-14",
+          "block": "A",
+          "deck": "drill-02",
+          "en": "Keep the cup steady",
+          "ru": "Держи чашку неподвижно"
+        },
+        {
+          "id": "w-88d0f0f72808ef83",
+          "legacy_id": "drill-02-015",
+          "code": "A-15",
+          "block": "A",
+          "deck": "drill-02",
+          "en": "Bring the cup closer",
+          "ru": "Поднеси чашку ближе"
+        },
+        {
+          "id": "w-1abb9e316b151f36",
+          "legacy_id": "drill-02-016",
+          "code": "A-16",
+          "block": "A",
+          "deck": "drill-02",
+          "en": "Move the cup farther away",
+          "ru": "Отодвинь чашку подальше"
+        },
+        {
+          "id": "w-3390131a92dea7fc",
+          "legacy_id": "drill-02-017",
+          "code": "A-17",
+          "block": "A",
+          "deck": "drill-02",
+          "en": "Look at the cup",
+          "ru": "Посмотри на чашку"
+        },
+        {
+          "id": "w-ac9d04f049be049a",
+          "legacy_id": "drill-02-018",
+          "code": "A-18",
+          "block": "A",
+          "deck": "drill-02",
+          "en": "Check if it’s clean",
+          "ru": "Проверь, чистая ли она"
+        },
+        {
+          "id": "w-33e38c28af1bf868",
+          "legacy_id": "drill-02-019",
+          "code": "A-19",
+          "block": "A",
+          "deck": "drill-02",
+          "en": "Shake the cup gently",
+          "ru": "Осторожно встряхни чашку"
+        },
+        {
+          "id": "w-01c030a1a98ddcef",
+          "legacy_id": "drill-02-020",
+          "code": "A-20",
+          "block": "A",
+          "deck": "drill-02",
+          "en": "Be careful! Don’t drop the cup",
+          "ru": "Осторожно! Не урони чашку"
+        },
+        {
+          "id": "w-a4033db31bea211e",
+          "legacy_id": "drill-02-021",
+          "code": "B-01",
+          "block": "B",
+          "deck": "drill-02",
+          "en": "Carry the cup carefully",
+          "ru": "Неси чашку осторожно"
+        },
+        {
+          "id": "w-0bae3b5427b951ba",
+          "legacy_id": "drill-02-022",
+          "code": "B-02",
+          "block": "B",
+          "deck": "drill-02",
+          "en": "Set the cup down gently",
+          "ru": "Аккуратно поставь чашку"
+        },
+        {
+          "id": "w-d13cb94f9210830d",
+          "legacy_id": "drill-02-023",
+          "code": "B-03",
+          "block": "B",
+          "deck": "drill-02",
+          "en": "Pour some water into the cup",
+          "ru": "Налей немного воды в чашку"
+        },
+        {
+          "id": "w-adc1d6fe84f31f16",
+          "legacy_id": "drill-02-024",
+          "code": "B-04",
+          "block": "B",
+          "deck": "drill-02",
+          "en": "Add some sugar",
+          "ru": "Добавь немного сахара"
+        },
+        {
+          "id": "w-08b7cebd3817a363",
+          "legacy_id": "drill-02-025",
+          "code": "B-05",
+          "block": "B",
+          "deck": "drill-02",
+          "en": "Stir the drink",
+          "ru": "Размешай напиток"
+        },
+        {
+          "id": "w-38bcadb0d1601be6",
+          "legacy_id": "drill-02-026",
+          "code": "B-06",
+          "block": "B",
+          "deck": "drill-02",
+          "en": "Bring the cup to your lips",
+          "ru": "Поднеси чашку к губам"
+        },
+        {
+          "id": "w-e4c6b023c3f996f2",
+          "legacy_id": "drill-02-027",
+          "code": "B-07",
+          "block": "B",
+          "deck": "drill-02",
+          "en": "Take a sip",
+          "ru": "Сделай глоток"
+        },
+        {
+          "id": "w-f555c5c6dec457d5",
+          "legacy_id": "drill-02-028",
+          "code": "B-08",
+          "block": "B",
+          "deck": "drill-02",
+          "en": "Be careful, it’s hot",
+          "ru": "Осторожно, напиток горячий"
+        },
+        {
+          "id": "w-22fec94417122c63",
+          "legacy_id": "drill-02-029",
+          "code": "B-09",
+          "block": "B",
+          "deck": "drill-02",
+          "en": "Drink from the cup",
+          "ru": "Пей из чашки"
+        },
+        {
+          "id": "w-6b8c1f10ca905c21",
+          "legacy_id": "drill-02-030",
+          "code": "B-10",
+          "block": "B",
+          "deck": "drill-02",
+          "en": "Finish your drink",
+          "ru": "Допей свой напиток"
+        },
+        {
+          "id": "w-1f2b2fd29d3603a8",
+          "legacy_id": "drill-02-031",
+          "code": "B-11",
+          "block": "B",
+          "deck": "drill-02",
+          "en": "Wash the cup",
+          "ru": "Помой чашку"
+        },
+        {
+          "id": "w-860db908736b7212",
+          "legacy_id": "drill-02-032",
+          "code": "B-12",
+          "block": "B",
+          "deck": "drill-02",
+          "en": "Turn the cup upside down",
+          "ru": "Переверни чашку вверх дном"
+        },
+        {
+          "id": "w-44f2002293872e56",
+          "legacy_id": "drill-02-033",
+          "code": "B-13",
+          "block": "B",
+          "deck": "drill-02",
+          "en": "Leave the cup there",
+          "ru": "Оставь чашку там"
+        }
+      ]
+    },
+    {
+      "id": "drill-03",
+      "title": "Тренировка №3: Готовка",
+      "number": 3,
+      "subtitle": "Готовка",
+      "cards": [
+        {
+          "id": "w-6445241c8c6e15b3",
+          "legacy_id": "drill-03-001",
+          "code": "A-01",
+          "block": "A",
+          "deck": "drill-03",
+          "en": "Preheat the oven to 180 degrees",
+          "ru": "Разогрейте духовку до 180 градусов"
+        },
+        {
+          "id": "w-c8b71d87aa6279be",
+          "legacy_id": "drill-03-002",
+          "code": "A-02",
+          "block": "A",
+          "deck": "drill-03",
+          "en": "Heat the oil in a pan",
+          "ru": "Разогрейте масло на сковороде"
+        },
+        {
+          "id": "w-6e13ef24330aa2a2",
+          "legacy_id": "drill-03-003",
+          "code": "A-03",
+          "block": "A",
+          "deck": "drill-03",
+          "en": "Add a pinch of salt",
+          "ru": "Добавьте щепотку соли"
+        },
+        {
+          "id": "w-9add4277a6332039",
+          "legacy_id": "drill-03-004",
+          "code": "A-04",
+          "block": "A",
+          "deck": "drill-03",
+          "en": "Season with salt and pepper",
+          "ru": "Приправьте солью и перцем"
+        },
+        {
+          "id": "w-62f1de1e135fae61",
+          "legacy_id": "drill-03-005",
+          "code": "A-05",
+          "block": "A",
+          "deck": "drill-03",
+          "en": "Season to taste",
+          "ru": "Приправьте по вкусу"
+        },
+        {
+          "id": "w-650fbc3312fc7f3d",
+          "legacy_id": "drill-03-006",
+          "code": "A-06",
+          "block": "A",
+          "deck": "drill-03",
+          "en": "Adjust the seasoning",
+          "ru": "Подправьте специи (соль и приправы)"
+        },
+        {
+          "id": "w-c6a5b12d2ee7a557",
+          "legacy_id": "drill-03-007",
+          "code": "A-07",
+          "block": "A",
+          "deck": "drill-03",
+          "en": "Drizzle with olive oil",
+          "ru": "Полейте оливковым маслом"
+        },
+        {
+          "id": "w-d4371f138f712367",
+          "legacy_id": "drill-03-008",
+          "code": "A-08",
+          "block": "A",
+          "deck": "drill-03",
+          "en": "Pat the meat dry",
+          "ru": "Промокните мясо насухо"
+        },
+        {
+          "id": "w-13e404d41eb9af47",
+          "legacy_id": "drill-03-009",
+          "code": "A-09",
+          "block": "A",
+          "deck": "drill-03",
+          "en": "Rub the meat with spices",
+          "ru": "Натрите мясо специями"
+        },
+        {
+          "id": "w-0f28d75bea169373",
+          "legacy_id": "drill-03-010",
+          "code": "A-10",
+          "block": "A",
+          "deck": "drill-03",
+          "en": "Marinate the chicken for two hours",
+          "ru": "Маринуйте курицу два часа"
+        },
+        {
+          "id": "w-21d9834cbf0db3db",
+          "legacy_id": "drill-03-011",
+          "code": "A-11",
+          "block": "A",
+          "deck": "drill-03",
+          "en": "Let it marinate overnight",
+          "ru": "Оставьте мариноваться на ночь"
+        },
+        {
+          "id": "w-63c464e0fce15311",
+          "legacy_id": "drill-03-012",
+          "code": "A-12",
+          "block": "A",
+          "deck": "drill-03",
+          "en": "Bring the water to a boil",
+          "ru": "Доведите воду до кипения"
+        },
+        {
+          "id": "w-1415bdc5a025b777",
+          "legacy_id": "drill-03-013",
+          "code": "A-13",
+          "block": "A",
+          "deck": "drill-03",
+          "en": "Reduce the heat to low",
+          "ru": "Убавьте огонь до слабого"
+        },
+        {
+          "id": "w-cf25fadbdf576f30",
+          "legacy_id": "drill-03-014",
+          "code": "A-14",
+          "block": "A",
+          "deck": "drill-03",
+          "en": "Simmer for 20 minutes",
+          "ru": "Томите на слабом огне 20 минут"
+        },
+        {
+          "id": "w-beeb8fdef25c8344",
+          "legacy_id": "drill-03-015",
+          "code": "A-15",
+          "block": "A",
+          "deck": "drill-03",
+          "en": "Cover and cook on low heat",
+          "ru": "Накройте крышкой и готовьте на слабом огне"
+        },
+        {
+          "id": "w-5694717ce599dc35",
+          "legacy_id": "drill-03-016",
+          "code": "A-16",
+          "block": "A",
+          "deck": "drill-03",
+          "en": "Stir occasionally",
+          "ru": "Время от времени помешивайте"
+        },
+        {
+          "id": "w-39b983e149eed8c2",
+          "legacy_id": "drill-03-017",
+          "code": "A-17",
+          "block": "A",
+          "deck": "drill-03",
+          "en": "Stir well",
+          "ru": "Хорошо перемешайте"
+        },
+        {
+          "id": "w-f417cd3546e329da",
+          "legacy_id": "drill-03-018",
+          "code": "A-18",
+          "block": "A",
+          "deck": "drill-03",
+          "en": "Mix everything together",
+          "ru": "Смешайте всё вместе"
+        },
+        {
+          "id": "w-0c742be4c285cd69",
+          "legacy_id": "drill-03-019",
+          "code": "A-19",
+          "block": "A",
+          "deck": "drill-03",
+          "en": "Chop the onions finely",
+          "ru": "Мелко нарежьте лук"
+        },
+        {
+          "id": "w-dd6dc7e458c36a7e",
+          "legacy_id": "drill-03-020",
+          "code": "A-20",
+          "block": "A",
+          "deck": "drill-03",
+          "en": "Dice the potatoes",
+          "ru": "Нарежьте картофель кубиками"
+        },
+        {
+          "id": "w-ea58c5660f9868b1",
+          "legacy_id": "drill-03-021",
+          "code": "B-01",
+          "block": "B",
+          "deck": "drill-03",
+          "en": "Slice the meat thinly",
+          "ru": "Тонко нарежьте мясо ломтиками"
+        },
+        {
+          "id": "w-23411f2828921029",
+          "legacy_id": "drill-03-022",
+          "code": "B-02",
+          "block": "B",
+          "deck": "drill-03",
+          "en": "Mince the garlic",
+          "ru": "Измельчите чеснок"
+        },
+        {
+          "id": "w-808f9dbce49c7269",
+          "legacy_id": "drill-03-023",
+          "code": "B-03",
+          "block": "B",
+          "deck": "drill-03",
+          "en": "Sear the steak on both sides",
+          "ru": "Обжарьте стейк с двух сторон до корочки"
+        },
+        {
+          "id": "w-55ced79ce7babb5e",
+          "legacy_id": "drill-03-024",
+          "code": "B-04",
+          "block": "B",
+          "deck": "drill-03",
+          "en": "Flip the meat once",
+          "ru": "Переверните мясо один раз"
+        },
+        {
+          "id": "w-225a4b4381aec564",
+          "legacy_id": "drill-03-025",
+          "code": "B-05",
+          "block": "B",
+          "deck": "drill-03",
+          "en": "Cook it medium-rare",
+          "ru": "Приготовьте со средней прожаркой с кровью (medium-rare)"
+        },
+        {
+          "id": "w-b0f9451aee743041",
+          "legacy_id": "drill-03-026",
+          "code": "B-06",
+          "block": "B",
+          "deck": "drill-03",
+          "en": "Cook until golden brown",
+          "ru": "Готовьте до золотисто-коричневого цвета"
+        },
+        {
+          "id": "w-6845d0fc9bfc4e93",
+          "legacy_id": "drill-03-027",
+          "code": "B-07",
+          "block": "B",
+          "deck": "drill-03",
+          "en": "Cook until the meat is tender",
+          "ru": "Готовьте, пока мясо не станет мягким"
+        },
+        {
+          "id": "w-68e2469444f762d9",
+          "legacy_id": "drill-03-028",
+          "code": "B-08",
+          "block": "B",
+          "deck": "drill-03",
+          "en": "Cook it through",
+          "ru": "Прожарьте до полной готовности"
+        },
+        {
+          "id": "w-8080db7e952f54dd",
+          "legacy_id": "drill-03-029",
+          "code": "B-09",
+          "block": "B",
+          "deck": "drill-03",
+          "en": "Let the meat rest for five minutes",
+          "ru": "Дайте мясу отдохнуть пять минут"
+        },
+        {
+          "id": "w-14401b70ca59fda7",
+          "legacy_id": "drill-03-030",
+          "code": "B-10",
+          "block": "B",
+          "deck": "drill-03",
+          "en": "Cover it with foil",
+          "ru": "Накройте фольгой"
+        },
+        {
+          "id": "w-6978263de2e8eecc",
+          "legacy_id": "drill-03-031",
+          "code": "B-11",
+          "block": "B",
+          "deck": "drill-03",
+          "en": "Check the internal temperature",
+          "ru": "Проверьте температуру внутри"
+        },
+        {
+          "id": "w-65f50ad303a6f108",
+          "legacy_id": "drill-03-032",
+          "code": "B-12",
+          "block": "B",
+          "deck": "drill-03",
+          "en": "Roast the chicken for an hour",
+          "ru": "Запекайте курицу час"
+        },
+        {
+          "id": "w-078002aff4937c17",
+          "legacy_id": "drill-03-033",
+          "code": "B-13",
+          "block": "B",
+          "deck": "drill-03",
+          "en": "Bake until golden",
+          "ru": "Выпекайте до золотистого цвета"
+        },
+        {
+          "id": "w-65ab32adb7436300",
+          "legacy_id": "drill-03-034",
+          "code": "B-14",
+          "block": "B",
+          "deck": "drill-03",
+          "en": "Grill the ribs over medium heat",
+          "ru": "Жарьте рёбрышки на гриле на среднем огне"
+        },
+        {
+          "id": "w-ed5dbf39006ff90d",
+          "legacy_id": "drill-03-035",
+          "code": "B-15",
+          "block": "B",
+          "deck": "drill-03",
+          "en": "Fry the onions until soft",
+          "ru": "Обжарьте лук до мягкости"
+        },
+        {
+          "id": "w-bf2a9190f824eb2a",
+          "legacy_id": "drill-03-036",
+          "code": "B-16",
+          "block": "B",
+          "deck": "drill-03",
+          "en": "Deep-fry the chicken wings",
+          "ru": "Пожарьте куриные крылья во фритюре"
+        },
+        {
+          "id": "w-6e7fe056e78e41b0",
+          "legacy_id": "drill-03-037",
+          "code": "B-17",
+          "block": "B",
+          "deck": "drill-03",
+          "en": "Brown the ground beef",
+          "ru": "Обжарьте говяжий фарш до румяности"
+        },
+        {
+          "id": "w-c901ba0e9935a939",
+          "legacy_id": "drill-03-038",
+          "code": "B-18",
+          "block": "B",
+          "deck": "drill-03",
+          "en": "Drain the excess fat",
+          "ru": "Слейте лишний жир"
+        },
+        {
+          "id": "w-ad835d1baffae51e",
+          "legacy_id": "drill-03-039",
+          "code": "B-19",
+          "block": "B",
+          "deck": "drill-03",
+          "en": "Add the sauce and stir",
+          "ru": "Добавьте соус и перемешайте"
+        },
+        {
+          "id": "w-7b2183ff722795a7",
+          "legacy_id": "drill-03-040",
+          "code": "B-20",
+          "block": "B",
+          "deck": "drill-03",
+          "en": "Let the sauce thicken",
+          "ru": "Дайте соусу загустеть"
+        },
+        {
+          "id": "w-b1805167ffb45b0d",
+          "legacy_id": "drill-03-041",
+          "code": "C-01",
+          "block": "C",
+          "deck": "drill-03",
+          "en": "Skim the foam off the top",
+          "ru": "Снимите пену сверху"
+        },
+        {
+          "id": "w-e26bff69a2b504a5",
+          "legacy_id": "drill-03-042",
+          "code": "C-02",
+          "block": "C",
+          "deck": "drill-03",
+          "en": "Slow-cook the pork for six hours",
+          "ru": "Томите свинину шесть часов"
+        },
+        {
+          "id": "w-32482d320080e769",
+          "legacy_id": "drill-03-043",
+          "code": "C-03",
+          "block": "C",
+          "deck": "drill-03",
+          "en": "Shred the meat with a fork",
+          "ru": "Разделите мясо вилкой на волокна"
+        },
+        {
+          "id": "w-5258ad3e679142bd",
+          "legacy_id": "drill-03-044",
+          "code": "C-04",
+          "block": "C",
+          "deck": "drill-03",
+          "en": "Knead the dough for ten minutes",
+          "ru": "Замешивайте тесто десять минут"
+        },
+        {
+          "id": "w-afd2434226dc5209",
+          "legacy_id": "drill-03-045",
+          "code": "C-05",
+          "block": "C",
+          "deck": "drill-03",
+          "en": "Let the dough rise",
+          "ru": "Дайте тесту подняться"
+        },
+        {
+          "id": "w-dc432086e18dea1a",
+          "legacy_id": "drill-03-046",
+          "code": "C-06",
+          "block": "C",
+          "deck": "drill-03",
+          "en": "Roll out the dough",
+          "ru": "Раскатайте тесто"
+        },
+        {
+          "id": "w-f128b95c3f599c42",
+          "legacy_id": "drill-03-047",
+          "code": "C-07",
+          "block": "C",
+          "deck": "drill-03",
+          "en": "Spread the sauce over the dough",
+          "ru": "Распределите соус по тесту"
+        },
+        {
+          "id": "w-8ee46158c9e89972",
+          "legacy_id": "drill-03-048",
+          "code": "C-08",
+          "block": "C",
+          "deck": "drill-03",
+          "en": "Sprinkle with cheese",
+          "ru": "Посыпьте сыром"
+        },
+        {
+          "id": "w-c4d3e9c8702170cd",
+          "legacy_id": "drill-03-049",
+          "code": "C-09",
+          "block": "C",
+          "deck": "drill-03",
+          "en": "Bake the pizza until the cheese melts",
+          "ru": "Пеките пиццу, пока сыр не расплавится"
+        },
+        {
+          "id": "w-ccfcf299ae6dbf8a",
+          "legacy_id": "drill-03-050",
+          "code": "C-10",
+          "block": "C",
+          "deck": "drill-03",
+          "en": "Serve hot",
+          "ru": "Подавайте горячим"
+        }
+      ]
+    }
+  ],
+  "total_cards": 123,
+  "unique_cards": 121,
+  "warnings": []
+}
