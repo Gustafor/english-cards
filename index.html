@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="English Cards — пиксельные карточки для изучения английского языка: 3 тренировки и общая колода, интервальное повторение, викторина, 10 тем и 10 шрифтов. Работает офлайн, без регистрации.">
+  <meta name="description" content="English Cards — пиксельные карточки для изучения английского языка: 4 тренировки (включая бонусную «В кафе и ресторане») и общая колода, интервальное повторение, викторина, 10 тем и 10 шрифтов. Работает офлайн, без регистрации.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="https://gustafor.github.io/english-cards/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="English Cards">
   <meta property="og:title" content="English Cards — пиксельные карточки для английского">
-  <meta property="og:description" content="3 тренировки и общая колода, интервальное повторение, викторина, 10 пиксельных тем и 10 шрифтов. Бесплатно, офлайн, без регистрации.">
+  <meta property="og:description" content="4 тренировки (включая бонусную «В кафе и ресторане») и общая колода, интервальное повторение, викторина, 10 пиксельных тем и 10 шрифтов. Бесплатно, офлайн, без регистрации.">
   <meta property="og:url" content="https://gustafor.github.io/english-cards/">
   <meta property="og:image" content="https://gustafor.github.io/english-cards/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
   <title>English Cards</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%233b6ea5'/%3E%3Crect x='3' y='2' width='10' height='12' fill='%23fffef5'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=14">
+  <link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body>
   <header>
@@ -63,7 +63,7 @@
     <!-- Экран колод -->
     <section id="screen-home">
       <h2 data-i18n="decks">Колоды</h2>
-      <p id="summary" class="summary hidden"></p>
+      <p id="summary" class="summary hidden" aria-live="polite"></p>
       <p id="warnings" class="warnings hidden" role="status"></p>
 
       <div class="home-tools">
@@ -78,9 +78,6 @@
           </select>
         </label>
         <div class="progress-actions">
-          <button id="btn-export" class="btn small" data-i18n="exportProgress">Экспорт прогресса</button>
-          <button id="btn-import" class="btn small" data-i18n="importProgress">Импорт прогресса</button>
-          <input id="import-file" type="file" accept=".json,application/json" hidden>
           <button id="btn-reset" class="btn small bad" data-i18n="resetProgress">Сбросить прогресс</button>
         </div>
       </div>
@@ -149,15 +146,15 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p class="footer-title">English Cards <span id="app-version" class="version">v1.4</span></p>
+      <p class="footer-title">English Cards <span id="app-version" class="version">v1.5</span></p>
       <p data-i18n="footerAbout">Сайт с карточками для изучения английского языка.</p>
-      <p><span data-i18n="footerAuthor">Автор:</span> Крагель Антон</p>
+      <p><span data-i18n="footerAuthor">Автор:</span> <a href="https://github.com/Gustafor" rel="noopener noreferrer">@Gustafor</a></p>
       <p><a href="revisions.html" data-i18n="footerRevisions">История версий</a></p>
     </div>
   </footer>
 
-  <script src="js/i18n.js?v=14"></script>
-  <script src="js/pixelart.js?v=14"></script>
-  <script src="js/app.js?v=14"></script>
+  <script src="js/i18n.js?v=15"></script>
+  <script src="js/pixelart.js?v=15"></script>
+  <script src="js/app.js?v=15"></script>
 </body>
 </html>

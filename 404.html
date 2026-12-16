@@ -6,30 +6,89 @@
   <meta name="robots" content="noindex">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>404 — English Cards</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23336296'/%3E%3Crect x='3' y='2' width='10' height='12' fill='%23fffef5'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/english-cards/css/style.css?v=14">
+  <meta name="description" content="Страница не найдена: карточка заблудилась. Вернитесь к тренировкам English Cards.">
+  <title>404 — Карточка заблудилась · English Cards</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%233b6ea5'/%3E%3Crect x='3' y='2' width='10' height='12' fill='%23fffef5'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="/english-cards/apple-touch-icon.png">
+  <link rel="stylesheet" href="/english-cards/css/style.css?v=15">
 </head>
-<body>
+<body class="nf-page">
   <header>
     <h1 class="logo"><a href="/english-cards/">English Cards</a></h1>
+    <div class="controls">
+      <button id="nf-lang" class="btn small" type="button" title="Переключить на английский" aria-label="EN — Переключить на английский">EN</button>
+    </div>
   </header>
 
-  <main>
-    <div class="page-head">
-      <h2>404</h2>
-      <p>Такой страницы нет: возможно, ссылка устарела или в адресе опечатка.<br>Page not found: the link may be outdated or mistyped.</p>
+  <main class="nf-main">
+    <div class="nf-intro">
+      <p class="nf-kicker" data-nf="kicker">Ошибка 404 · страница не найдена</p>
+      <h2 class="nf-heading" data-nf="heading">Карточка заблудилась</h2>
+      <p class="nf-lead" data-nf="lead">Такой страницы нет: возможно, ссылка устарела или в адресе опечатка. Зато все карточки на месте — можно вернуться и продолжить.</p>
     </div>
-    <p class="notfound-actions"><a class="btn" href="/english-cards/">На главную / Back to cards</a></p>
+
+    <section class="nf-layout" aria-label="404">
+      <div class="nf-scene" id="nf-scene" aria-hidden="true">
+        <div class="nf-sky" aria-hidden="true">
+          <span class="nf-stars"></span>
+          <span class="nf-code">404</span>
+          <span class="nf-mini nf-mini-1">?</span>
+          <span class="nf-mini nf-mini-2">A</span>
+          <span class="nf-mini nf-mini-3">Я</span>
+        </div>
+        <div class="nf-ground" aria-hidden="true"></div>
+        <span class="nf-sign" aria-hidden="true">?</span>
+        <div class="nf-walker" aria-hidden="true">
+          <div class="nf-char">
+            <div class="nf-char-inner">
+              <div class="nf-char-face nf-char-front">
+                <span class="nf-char-tag">EN</span>
+                <span class="nf-char-eyes"><i></i><i></i></span>
+                <span class="nf-char-mouth"></span>
+                <span class="nf-char-q">?</span>
+              </div>
+              <div class="nf-char-face nf-char-back">
+                <span class="nf-char-404">404</span>
+                <span class="nf-char-lost" data-nf="lostLabel">потерялась</span>
+              </div>
+            </div>
+            <span class="nf-leg nf-leg-l"></span>
+            <span class="nf-leg nf-leg-r"></span>
+          </div>
+          <span class="nf-shadow"></span>
+        </div>
+      </div>
+
+      <div class="nf-panel">
+        <p class="nf-quip" id="nf-quip" role="status" aria-live="polite">Кажется, эта карточка выпала из колоды. Нажмите на неё — вдруг найдётся?</p>
+        <p class="nf-tip" id="nf-tip" data-nf="tip">Нажмите на карточку в сцене или на кнопку «Перевернуть карточку».</p>
+        <div class="nf-actions">
+          <a class="btn ok" href="/english-cards/" data-nf="toCards">Вернуться к карточкам</a>
+          <a class="btn" href="/english-cards/revisions.html" data-nf="toRevisions">История версий</a>
+          <button id="nf-flip" class="btn quiz" type="button" aria-pressed="false">Перевернуть карточку</button>
+        </div>
+        <ul class="nf-facts">
+          <li data-nf="fact1">4 тренировки (включая бонусную «В кафе и ресторане») и 171 уникальная карточка</li>
+          <li data-nf="fact2">10 тем, 10 шрифтов, викторина и интервальное повторение</li>
+          <li data-nf="fact3">Работает офлайн: без регистрации, рекламы и внешних запросов</li>
+        </ul>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p class="footer-title">English Cards <span class="version">v1.4</span></p>
-      <p>Сайт с карточками для изучения английского языка. / A card site for learning English.</p>
-      <p>Автор: Крагель Антон / Author: Anton Kragel</p>
-      <p><a href="/english-cards/revisions.html">История версий / Version history</a></p>
+      <p class="footer-title">English Cards <span class="version">v1.5</span></p>
+      <p data-nf="footerAbout">Сайт с карточками для изучения английского языка.</p>
+      <p><span data-nf="footerAuthorLabel">Автор:</span> <a href="https://github.com/Gustafor" rel="noopener noreferrer">@Gustafor</a></p>
+      <p>
+        <a href="/english-cards/" data-nf="footerHome">На главную</a>
+        ·
+        <a href="/english-cards/revisions.html" data-nf="footerRevisions">История версий</a>
+      </p>
     </div>
   </footer>
+
+  <script src="/english-cards/js/notfound.js?v=15"></script>
 </body>
 </html>

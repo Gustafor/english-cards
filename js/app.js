@@ -8,7 +8,7 @@ const MIGRATION_KEY = "ec.srs.version";
 const NEW_LIMIT_KEY = "ec.newLimit";
 const QUIZ_BEST_KEY = "ec.quiz.best";
 const QUIZ_SIZE = 10; // вопросов за один раунд викторины
-const APP_VERSION = "1.4";
+const APP_VERSION = "1.5";
 const THEMES = [
   "classic", "dark", "forest", "sunset", "neon",
   "ocean", "sakura", "gameboy", "plum", "sky",
@@ -317,13 +317,23 @@ function renderHome() {
     id: deck.id,
     title: deckTitle(deck),
     cards: deck.cards,
+    bonus: !!deck.bonus,
   }));
-  rows.push({ id: "all", title: t("allDeck"), cards: state.allCards });
+  rows.push({ id: "all", title: t("allDeck"), cards: state.allCards, bonus: false });
 
   rows.forEach((row) => {
     const stats = deckStats(row.cards);
+    const plan = plannedCounters(stats);
     const li = document.createElement("li");
-    li.className = "deck-item";
+    li.className = "deck-item" + (row.bonus ? " deck-bonus" : "");
+
+    if (row.bonus) {
+      const badge = document.createElement("span");
+      badge.className = "bonus-badge";
+      badge.textContent = t("bonus");
+      badge.title = t("bonusTitle");
+      li.append(badge);
+    }
 
     const info = document.createElement("div");
     info.className = "deck-info";
@@ -350,7 +360,10 @@ function renderHome() {
     });
     const due = document.createElement("span");
     due.className = "deck-due";
-    due.textContent = `${t("dueToday", stats.due)} · ${t("newCards", stats.newCount)}`;
+    const newText = stats.newCount > plan.fresh
+      ? t("newCardsOf", plan.fresh, stats.newCount)
+      : t("newCards", plan.fresh);
+    due.textContent = `${t("todayStudy", plan.today)} · ${t("dueRepeat", stats.due)} · ${newText}`;
     statsRow.append(due);
 
     info.append(name, meta, statsRow);
@@ -380,19 +393,13 @@ function renderHome() {
     list.append(li);
   });
 
-  let dueTotal = 0;
-  const today = localToday();
-  const seen = new Set();
-  state.allCards.forEach((card) => {
-    if (seen.has(card.id)) return;
-    seen.add(card.id);
-    const rec = state.srsData[card.id];
-    if (!rec || rec.due <= today) dueTotal += 1;
-  });
-
+  const allStats = deckStats(state.allCards);
+  const allPlan = plannedCounters(allStats);
   const summary = $("summary");
-  summary.classList.toggle("hidden", dueTotal === 0);
-  summary.textContent = dueTotal ? t("summary", dueTotal) : "";
+  summary.classList.toggle("hidden", allPlan.today === 0);
+  summary.textContent = allPlan.today
+    ? t("summary", allPlan.today, allStats.due, allPlan.fresh, allStats.newCount)
+    : "";
 }
 
 /* ============ Режимы и навигация ============ */
@@ -508,6 +515,13 @@ function getNewLimit() {
   if (value === "all") return Infinity;
   const limit = Number.parseInt(value, 10);
   return Number.isFinite(limit) && limit > 0 ? limit : Infinity;
+}
+
+/* Сколько новых карточек попадёт в следующую сессию «Учить» и сколько всего
+   карточек к изучению на сегодня: просроченные/назначенные на сегодня + новые. */
+function plannedCounters(stats) {
+  const fresh = Math.min(stats.newCount, getNewLimit());
+  return { fresh, today: stats.due + fresh };
 }
 
 function buildSrsQueue(cards, forceAll) {
@@ -1000,72 +1014,7 @@ function renderQuiz() {
   syncModeUI();
 }
 
-/* ============ Экспорт, импорт, сброс ============ */
-function exportProgress() {
-  const bundle = {
-    app: "English Cards",
-    version: APP_VERSION,
-    exported: new Date().toISOString(),
-    cards: state.srsData,
-    quiz: state.quizBest,
-  };
-  const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = `english-cards-progress-${localToday()}.json`;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-async function importProgress(file) {
-  try {
-    const parsed = JSON.parse(await file.text());
-    const isObject = !!parsed && typeof parsed === "object" && !Array.isArray(parsed);
-    const isBundle = isObject && !!parsed.cards && typeof parsed.cards === "object" && !Array.isArray(parsed.cards);
-    // Похоже на экспорт, но поле cards повреждено — не затираем прогресс пустым импортом.
-    if (isObject && "cards" in parsed && !isBundle) throw new Error("bad format");
-    const source = isBundle ? parsed.cards : parsed;
-    if (!source || typeof source !== "object" || Array.isArray(source)) {
-      throw new Error("bad format");
-    }
-
-    const cleaned = {};
-    Object.entries(source).forEach(([id, rec]) => {
-      if (typeof id === "string" && id && validRecord(rec)) {
-        cleaned[id] = normalizeRecord(rec);
-      }
-    });
-
-    // В новых экспортах есть рекорды викторины; в старых — только карточки.
-    const quiz = isBundle && parsed.quiz && typeof parsed.quiz === "object"
-      && !Array.isArray(parsed.quiz)
-      ? normalizeQuizBest(parsed.quiz)
-      : null;
-
-    const count = Object.keys(cleaned).length;
-    if (!confirm(t("importConfirm", count))) return;
-
-    state.srsData = cleaned;
-    saveProgressData(cleaned);
-    if (quiz) {
-      state.quizBest = quiz;
-      saveQuizBest();
-    }
-    state.undo = null;
-    state.sessionDone = false;
-    state.srsEmpty = false;
-    renderHome();
-    renderCard();
-    alert(t("importDone", count));
-  } catch (err) {
-    console.warn("Импорт не удался", err);
-    alert(t("importError"));
-  }
-}
-
+/* ============ Сброс прогресса ============ */
 function resetProgress() {
   if (!confirm(t("resetConfirm"))) return;
   state.srsData = {};
@@ -1157,6 +1106,7 @@ function bindEvents() {
 
   $("new-limit").addEventListener("change", (event) => {
     storeSet(NEW_LIMIT_KEY, event.target.value);
+    renderHome();
   });
 
   $("card-search").addEventListener("input", (event) => {
@@ -1170,13 +1120,6 @@ function bindEvents() {
     renderCard();
   });
 
-  $("btn-export").addEventListener("click", exportProgress);
-  $("btn-import").addEventListener("click", () => $("import-file").click());
-  $("import-file").addEventListener("change", (event) => {
-    const file = event.target.files && event.target.files[0];
-    if (file) importProgress(file);
-    event.target.value = "";
-  });
   $("btn-reset").addEventListener("click", resetProgress);
 }
 
@@ -1235,8 +1178,12 @@ function bindKeyboard() {
    Локально сначала пробуем API, затем — сохранённый снапшот. */
 async function loadCardsData() {
   const isLocal = ["127.0.0.1", "localhost"].includes(location.hostname);
+  const path = location.pathname;
+  const atLocalRoot = isLocal && (path === "/" || path === "/index.html");
   const forceStatic = new URLSearchParams(location.search).has("static");
-  const sources = isLocal && !forceStatic
+  // API есть только у локального server.py в корне. На staging в подпапке
+  // (/english-cards/) сразу читаем снапшот, чтобы не получать 404 в консоли.
+  const sources = atLocalRoot && !forceStatic
     ? ["/api/cards", "data/cards.json"]
     : ["data/cards.json"];
 

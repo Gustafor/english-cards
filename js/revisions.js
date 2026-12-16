@@ -39,8 +39,10 @@ const UI = {
   ru: {
     pageTitle: "История версий",
     title: "История версий — English Cards",
-    intro: "Как развивался сайт — коротко и по версиям. Свежая версия сверху.",
+    intro: "Как развивался сайт — коротко и по версиям. Свежая версия сверху; следующая идея помечена как план.",
     current: "текущая",
+    planned: "план · не реализовано",
+    planDate: "предложение",
     about: "Сайт с карточками для изучения английского языка.",
     author: "Автор:",
     home: "На главную",
@@ -53,8 +55,10 @@ const UI = {
   en: {
     pageTitle: "Version history",
     title: "Version history — English Cards",
-    intro: "How the site evolved, version by version. The newest release is on top.",
+    intro: "How the site evolved, version by version. The newest release is on top; the next idea is marked as a plan.",
     current: "current",
+    planned: "plan · not implemented",
+    planDate: "proposal",
     about: "A card site for learning English.",
     author: "Author:",
     home: "Back to cards",
@@ -68,9 +72,61 @@ const UI = {
 
 const RELEASES = [
   {
-    version: "1.4",
+    version: "1.5",
     date: "2026-12-16",
     current: true,
+    title: {
+      ru: "Бонусная тренировка, @Gustafor и новая 404",
+      en: "Bonus training, @Gustafor and a new 404",
+    },
+    items: {
+      ru: [
+        "Бонусная тренировка №4 «В кафе и ресторане»: 50 карточек — 25 реплик гостя и 25 реплик официанта. В углу карточки колоды стоит значок «★ Бонус»; в «Общей колоде» теперь 171 уникальная карточка.",
+        "Экспорт и импорт прогресса убраны из интерфейса и кода. Осталась кнопка «Сбросить прогресс»: она очищает историю SRS и рекорды викторины.",
+        "Автор в футере, на странице истории версий, на 404 и в README — GitHub-аккаунт @Gustafor (https://github.com/Gustafor).",
+        "Новая страница 404 «Карточка заблудилась»: пиксельная сцена с переворачивающейся карточкой и анимациями, переключение RU/EN, тема и шрифт из настроек сайта; работает офлайн и с CSP, ссылки ведут на главную и историю версий.",
+        "Счётчики на главной стали точнее: «сегодня» = повторение + новые карточки в пределах лимита; отдельно показаны повторение, новые и ограничение лимита; общая сводка учитывает лимит и обновляется при его смене.",
+        "Проверена логика корзин и викторины: 5 коробок, интервалы 1/1/2/3/3 дня, повтор ошибок в конце сессии, рекорды и итоги викторины. Правила работают корректно, показания счётчиков согласованы.",
+        "Версия 1.5.",
+      ],
+      en: [
+        "Bonus training #4 “At the Café and Restaurant”: 50 cards — 25 guest lines and 25 waiter lines. The deck card has a “★ Bonus” badge in the corner; the All cards deck now has 171 unique cards.",
+        "Progress export and import have been removed from the UI and the code. The Reset progress button remains and clears both SRS history and quiz records.",
+        "The author in the footer, on the version history page, on 404 and in the README is now the GitHub account @Gustafor (https://github.com/Gustafor).",
+        "A new 404 page, “The card got lost”: a pixel scene with a flip-ready lost card and animations, RU/EN switching, and the theme and font taken from the site settings; works offline and with CSP, with links to the home page and version history.",
+        "Home counters are now accurate: “today” = review + new cards within the limit; review, new and the limit cap are shown separately; the overall summary respects the limit and updates when it changes.",
+        "Verified the boxes and quiz logic: 5 boxes, 1/1/2/3/3-day intervals, mistake retry at the end of a session, quiz records and results. The rules work correctly and the displayed numbers agree.",
+        "Version 1.5.",
+      ],
+    },
+  },
+  {
+    version: "1.6",
+    planned: true,
+    title: {
+      ru: "План: 5 анимированных корзин и ожившие ответы",
+      en: "Plan: 5 animated baskets and lively answers",
+    },
+    items: {
+      ru: [
+        "Это предложение и план на будущее, а не реализованная версия: состав и сроки ещё обсуждаются.",
+        "5 анимированных корзин SRS в «Общей колоде»: корзина №1 собирает ошибки со всех тренировок, остальные — карточки по срокам повторения; после ответа карточка красиво перелетает в нужную корзину. Для каждой колоды отдельно — быстрый повтор только её ошибочных карт.",
+        "Анимации за ответы в викторине: персонаж прыгает или идёт вперёд за правильный ответ и реагирует на ошибку; серия верных ответов и прогресс-бар. Варианты исполнения (пиксельные спрайты, Lottie/Rive, короткие видео) разобраны в отдельном плане проекта и ещё обсуждаются.",
+        "Лёгкие улучшения (быстро, полезно, без внешних зависимостей): свайпы в режиме «Листать», озвучка английской фразы системным голосом, запоминание направления перевода, кнопка «Повторить ошибки» на итогах сессии, пиксельный прогресс-бар сессии, размер текста карточки A−/A+.",
+        "Статус: план-предложение, не реализовано.",
+      ],
+      en: [
+        "This is a proposal and a future plan, not a released version: scope and timing are still under discussion.",
+        "5 animated SRS baskets in the All cards deck: basket #1 collects mistakes from every training, the others hold cards by review interval; after an answer the card flies neatly into the right basket. Each deck also gets a quick review of just its own missed cards.",
+        "Quiz answer animations: a character jumps or walks forward for a correct answer and reacts to a mistake; a correct streak and a progress bar. Implementation options (pixel sprites, Lottie/Rive, short videos) are explored in a separate project plan and are still under discussion.",
+        "Lightweight improvements (quick, useful, no external dependencies): swipe navigation in Browse, spoken English phrases via a system voice, remembered translation direction, a “Retry mistakes” button on the session summary, a pixel progress bar for a session, and card text size A−/A+.",
+        "Status: proposal only, not implemented.",
+      ],
+    },
+  },
+  {
+    version: "1.4",
+    date: "2026-12-16",
     title: {
       ru: "Публичный сайт, 10 тем, 10 шрифтов и викторина",
       en: "Public site, 10 themes, 10 fonts and a quiz",
@@ -244,7 +300,9 @@ function render() {
 
   RELEASES.forEach((release) => {
     const article = document.createElement("article");
-    article.className = "release" + (release.current ? " current" : "");
+    article.className = "release"
+      + (release.current ? " current" : "")
+      + (release.planned ? " planned" : "");
 
     const head = document.createElement("div");
     head.className = "release-head";
@@ -257,11 +315,18 @@ function render() {
     title.className = "release-title";
     title.textContent = release.title[state.lang];
 
-    const date = document.createElement("time");
-    date.className = "release-date";
-    date.dateTime = release.date;
-    const [year, month, day] = release.date.split("-");
-    date.textContent = `${day}.${month}.${year}`;
+    let date;
+    if (release.planned) {
+      date = document.createElement("span");
+      date.className = "release-date";
+      date.textContent = text("planDate");
+    } else {
+      date = document.createElement("time");
+      date.className = "release-date";
+      date.dateTime = release.date;
+      const [year, month, day] = release.date.split("-");
+      date.textContent = `${day}.${month}.${year}`;
+    }
 
     head.append(version, title, date);
 
@@ -269,6 +334,11 @@ function render() {
       const badge = document.createElement("span");
       badge.className = "badge-current";
       badge.textContent = text("current");
+      head.append(badge);
+    } else if (release.planned) {
+      const badge = document.createElement("span");
+      badge.className = "badge-planned";
+      badge.textContent = text("planned");
       head.append(badge);
     }
 

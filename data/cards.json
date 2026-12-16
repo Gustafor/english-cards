@@ -1,11 +1,12 @@
 {
-  "version": "1.4",
+  "version": "1.5",
   "decks": [
     {
       "id": "drill-01",
       "title": "Тренировка №1: 20 главных действий с предметами",
       "number": 1,
       "subtitle": "20 главных действий с предметами",
+      "bonus": false,
       "cards": [
         {
           "id": "w-c5ce97e9fae010dc",
@@ -374,6 +375,7 @@
       "title": "Тренировка №2: \"Приключения Чашки\" упражнение",
       "number": 2,
       "subtitle": "\"Приключения Чашки\" упражнение",
+      "bonus": false,
       "cards": [
         {
           "id": "w-089b251f66b27305",
@@ -679,6 +681,7 @@
       "title": "Тренировка №3: Готовка",
       "number": 3,
       "subtitle": "Готовка",
+      "bonus": false,
       "cards": [
         {
           "id": "w-6445241c8c6e15b3",
@@ -1131,9 +1134,468 @@
           "ru": "Подавайте горячим"
         }
       ]
+    },
+    {
+      "id": "drill-04",
+      "title": "Тренировка №4: В кафе и ресторане",
+      "number": 4,
+      "subtitle": "В кафе и ресторане",
+      "bonus": true,
+      "cards": [
+        {
+          "id": "w-2d053d3f01a86859",
+          "legacy_id": "drill-04-001",
+          "code": "A-01",
+          "block": "A",
+          "deck": "drill-04",
+          "en": "Table for two",
+          "ru": "Столик на двоих"
+        },
+        {
+          "id": "w-95c69553e06083ce",
+          "legacy_id": "drill-04-002",
+          "code": "A-02",
+          "block": "A",
+          "deck": "drill-04",
+          "en": "Got a table by the window?",
+          "ru": "Есть столик у окна?"
+        },
+        {
+          "id": "w-4fae74d5dc5abb94",
+          "legacy_id": "drill-04-003",
+          "code": "A-03",
+          "block": "A",
+          "deck": "drill-04",
+          "en": "Can I get a menu?",
+          "ru": "Можно меню?"
+        },
+        {
+          "id": "w-0ccd042302ebd7fc",
+          "legacy_id": "drill-04-004",
+          "code": "A-04",
+          "block": "A",
+          "deck": "drill-04",
+          "en": "What's good here?",
+          "ru": "Что тут вкусное?"
+        },
+        {
+          "id": "w-a527d5e59b0e3279",
+          "legacy_id": "drill-04-005",
+          "code": "A-05",
+          "block": "A",
+          "deck": "drill-04",
+          "en": "What do you guys recommend?",
+          "ru": "Что посоветуете?"
+        },
+        {
+          "id": "w-62b6c5c68d4dfac8",
+          "legacy_id": "drill-04-006",
+          "code": "A-06",
+          "block": "A",
+          "deck": "drill-04",
+          "en": "Is it spicy?",
+          "ru": "Оно острое?"
+        },
+        {
+          "id": "w-026679ef90dc1b6f",
+          "legacy_id": "drill-04-007",
+          "code": "A-07",
+          "block": "A",
+          "deck": "drill-04",
+          "en": "What are the specials?",
+          "ru": "Какие сегодня спецпредложения?"
+        },
+        {
+          "id": "w-94b7f0bf7e57d915",
+          "legacy_id": "drill-04-008",
+          "code": "A-08",
+          "block": "A",
+          "deck": "drill-04",
+          "en": "Can we get a minute?",
+          "ru": "Дайте нам минутку"
+        },
+        {
+          "id": "w-c6129faba8d82c26",
+          "legacy_id": "drill-04-009",
+          "code": "A-09",
+          "block": "A",
+          "deck": "drill-04",
+          "en": "We're still deciding",
+          "ru": "Мы ещё выбираем"
+        },
+        {
+          "id": "w-9def2eae39a578d0",
+          "legacy_id": "drill-04-010",
+          "code": "A-10",
+          "block": "A",
+          "deck": "drill-04",
+          "en": "Can I get the burger?",
+          "ru": "Можно бургер?"
+        },
+        {
+          "id": "w-69a7af86df2556ea",
+          "legacy_id": "drill-04-011",
+          "code": "A-11",
+          "block": "A",
+          "deck": "drill-04",
+          "en": "I'll do the burger",
+          "ru": "Я возьму бургер"
+        },
+        {
+          "id": "w-06c52ca03be2b1c0",
+          "legacy_id": "drill-04-012",
+          "code": "A-12",
+          "block": "A",
+          "deck": "drill-04",
+          "en": "I'll have the salmon",
+          "ru": "Мне лосося"
+        },
+        {
+          "id": "w-48a2f7c251d9e631",
+          "legacy_id": "drill-04-013",
+          "code": "A-13",
+          "block": "A",
+          "deck": "drill-04",
+          "en": "Let me get the steak",
+          "ru": "Давайте мне стейк"
+        },
+        {
+          "id": "w-5b55107d8f080b6d",
+          "legacy_id": "drill-04-014",
+          "code": "A-14",
+          "block": "A",
+          "deck": "drill-04",
+          "en": "Medium, please",
+          "ru": "Средней прожарки"
+        },
+        {
+          "id": "w-ea1afdc139cfc606",
+          "legacy_id": "drill-04-015",
+          "code": "A-15",
+          "block": "A",
+          "deck": "drill-04",
+          "en": "Can I get that on the side?",
+          "ru": "Можно это отдельно, в сторонке?"
+        },
+        {
+          "id": "w-7666aa8f980068df",
+          "legacy_id": "drill-04-016",
+          "code": "A-16",
+          "block": "A",
+          "deck": "drill-04",
+          "en": "No onions, please",
+          "ru": "Без лука, пожалуйста"
+        },
+        {
+          "id": "w-a5a99a144c08196f",
+          "legacy_id": "drill-04-017",
+          "code": "A-17",
+          "block": "A",
+          "deck": "drill-04",
+          "en": "Can I get a refill?",
+          "ru": "Можно ещё напиток?"
+        },
+        {
+          "id": "w-9eb058ebefce493d",
+          "legacy_id": "drill-04-018",
+          "code": "A-18",
+          "block": "A",
+          "deck": "drill-04",
+          "en": "Can we get some water?",
+          "ru": "Можно воды?"
+        },
+        {
+          "id": "w-36bd529b20180a02",
+          "legacy_id": "drill-04-019",
+          "code": "A-19",
+          "block": "A",
+          "deck": "drill-04",
+          "en": "Can we share an order of wings?",
+          "ru": "Можно взять одну порцию крылышек на двоих?"
+        },
+        {
+          "id": "w-e9de3f9a6200bc44",
+          "legacy_id": "drill-04-020",
+          "code": "A-20",
+          "block": "A",
+          "deck": "drill-04",
+          "en": "We're good for now",
+          "ru": "Пока всё, спасибо"
+        },
+        {
+          "id": "w-bd24e85720b0e148",
+          "legacy_id": "drill-04-021",
+          "code": "B-01",
+          "block": "B",
+          "deck": "drill-04",
+          "en": "Everything's great, thanks",
+          "ru": "Всё отлично, спасибо"
+        },
+        {
+          "id": "w-35696fa17587a7b9",
+          "legacy_id": "drill-04-022",
+          "code": "B-02",
+          "block": "B",
+          "deck": "drill-04",
+          "en": "Could I get a box for this?",
+          "ru": "Можно коробку, это с собой?"
+        },
+        {
+          "id": "w-830e3c01103bb6ac",
+          "legacy_id": "drill-04-023",
+          "code": "B-03",
+          "block": "B",
+          "deck": "drill-04",
+          "en": "Can we get the check?",
+          "ru": "Можно счёт?"
+        },
+        {
+          "id": "w-f8718def7cbd1c08",
+          "legacy_id": "drill-04-024",
+          "code": "B-04",
+          "block": "B",
+          "deck": "drill-04",
+          "en": "Can we do separate checks?",
+          "ru": "Можно раздельные счета?"
+        },
+        {
+          "id": "w-e7fadb0cc8df0455",
+          "legacy_id": "drill-04-025",
+          "code": "B-05",
+          "block": "B",
+          "deck": "drill-04",
+          "en": "Keep the change",
+          "ru": "Сдачи не надо"
+        },
+        {
+          "id": "w-fabe30a10f95049b",
+          "legacy_id": "drill-04-026",
+          "code": "B-06",
+          "block": "B",
+          "deck": "drill-04",
+          "en": "Right this way",
+          "ru": "Сюда, пожалуйста"
+        },
+        {
+          "id": "w-45ef42daceff05f4",
+          "legacy_id": "drill-04-027",
+          "code": "B-07",
+          "block": "B",
+          "deck": "drill-04",
+          "en": "How many?",
+          "ru": "Сколько вас?"
+        },
+        {
+          "id": "w-cae1a93bb913cc26",
+          "legacy_id": "drill-04-028",
+          "code": "B-08",
+          "block": "B",
+          "deck": "drill-04",
+          "en": "Can I get you something to drink?",
+          "ru": "Что-нибудь выпить?"
+        },
+        {
+          "id": "w-68b6bf00d9446908",
+          "legacy_id": "drill-04-029",
+          "code": "B-09",
+          "block": "B",
+          "deck": "drill-04",
+          "en": "Can I get you started with an appetizer?",
+          "ru": "Начнёте с закуски?"
+        },
+        {
+          "id": "w-bea0ee78c4866e5f",
+          "legacy_id": "drill-04-030",
+          "code": "B-10",
+          "block": "B",
+          "deck": "drill-04",
+          "en": "Take your time",
+          "ru": "Не торопитесь"
+        },
+        {
+          "id": "w-ad71d77bb163d4fc",
+          "legacy_id": "drill-04-031",
+          "code": "B-11",
+          "block": "B",
+          "deck": "drill-04",
+          "en": "Do you need a few more minutes?",
+          "ru": "Нужно ещё несколько минут?"
+        },
+        {
+          "id": "w-4c76601255d5ec47",
+          "legacy_id": "drill-04-032",
+          "code": "B-12",
+          "block": "B",
+          "deck": "drill-04",
+          "en": "You guys ready to order?",
+          "ru": "Вы готовы заказывать?"
+        },
+        {
+          "id": "w-8b70cd84bc11b23c",
+          "legacy_id": "drill-04-033",
+          "code": "B-13",
+          "block": "B",
+          "deck": "drill-04",
+          "en": "What can I get you?",
+          "ru": "Что вам принести?"
+        },
+        {
+          "id": "w-3701fb58dea201c9",
+          "legacy_id": "drill-04-034",
+          "code": "B-14",
+          "block": "B",
+          "deck": "drill-04",
+          "en": "And for you, sir?",
+          "ru": "А вам, сэр?"
+        },
+        {
+          "id": "w-e6b33c4f06f92acd",
+          "legacy_id": "drill-04-035",
+          "code": "B-15",
+          "block": "B",
+          "deck": "drill-04",
+          "en": "How do you want that cooked?",
+          "ru": "Как вам приготовить?"
+        },
+        {
+          "id": "w-9be99ff09c5da656",
+          "legacy_id": "drill-04-036",
+          "code": "B-16",
+          "block": "B",
+          "deck": "drill-04",
+          "en": "Anything else?",
+          "ru": "Что-нибудь ещё?"
+        },
+        {
+          "id": "w-e053dd74a75f0932",
+          "legacy_id": "drill-04-037",
+          "code": "B-17",
+          "block": "B",
+          "deck": "drill-04",
+          "en": "Can I get you another round?",
+          "ru": "Повторить напитки?"
+        },
+        {
+          "id": "w-de98bafcf1f9e7c1",
+          "legacy_id": "drill-04-038",
+          "code": "B-18",
+          "block": "B",
+          "deck": "drill-04",
+          "en": "Coming right up",
+          "ru": "Сейчас принесу"
+        },
+        {
+          "id": "w-b52b4f052635e9d7",
+          "legacy_id": "drill-04-039",
+          "code": "B-19",
+          "block": "B",
+          "deck": "drill-04",
+          "en": "Here you go",
+          "ru": "Пожалуйста, вот"
+        },
+        {
+          "id": "w-95f172ce74460282",
+          "legacy_id": "drill-04-040",
+          "code": "B-20",
+          "block": "B",
+          "deck": "drill-04",
+          "en": "Careful, the plate's hot",
+          "ru": "Осторожно, тарелка горячая"
+        },
+        {
+          "id": "w-649ff73a75ba4d67",
+          "legacy_id": "drill-04-041",
+          "code": "C-01",
+          "block": "C",
+          "deck": "drill-04",
+          "en": "Enjoy!",
+          "ru": "Приятного аппетита!"
+        },
+        {
+          "id": "w-04a677d00d0a1865",
+          "legacy_id": "drill-04-042",
+          "code": "C-02",
+          "block": "C",
+          "deck": "drill-04",
+          "en": "How's everything?",
+          "ru": "Как у вас дела? Всё нормально?"
+        },
+        {
+          "id": "w-95ee355db736910c",
+          "legacy_id": "drill-04-043",
+          "code": "C-03",
+          "block": "C",
+          "deck": "drill-04",
+          "en": "Is everything okay?",
+          "ru": "Всё в порядке?"
+        },
+        {
+          "id": "w-6cab521983900e62",
+          "legacy_id": "drill-04-044",
+          "code": "C-04",
+          "block": "C",
+          "deck": "drill-04",
+          "en": "Can I grab you a refill?",
+          "ru": "Принести вам ещё напиток?"
+        },
+        {
+          "id": "w-7a0771d203a55444",
+          "legacy_id": "drill-04-045",
+          "code": "C-05",
+          "block": "C",
+          "deck": "drill-04",
+          "en": "Can I take that for you?",
+          "ru": "Можно убрать?"
+        },
+        {
+          "id": "w-402c2e04efbe0388",
+          "legacy_id": "drill-04-046",
+          "code": "C-06",
+          "block": "C",
+          "deck": "drill-04",
+          "en": "Would you like to see a dessert menu?",
+          "ru": "Хотите меню десертов?"
+        },
+        {
+          "id": "w-22e5c5325e6d5be2",
+          "legacy_id": "drill-04-047",
+          "code": "C-07",
+          "block": "C",
+          "deck": "drill-04",
+          "en": "Want me to box that up?",
+          "ru": "Упаковать вам с собой?"
+        },
+        {
+          "id": "w-0cc126e67c6041c8",
+          "legacy_id": "drill-04-048",
+          "code": "C-08",
+          "block": "C",
+          "deck": "drill-04",
+          "en": "I'll bring the check whenever you're ready",
+          "ru": "Принесу счёт, когда будете готовы"
+        },
+        {
+          "id": "w-1968eb26aa460b86",
+          "legacy_id": "drill-04-049",
+          "code": "C-09",
+          "block": "C",
+          "deck": "drill-04",
+          "en": "Together or separate?",
+          "ru": "Вместе или раздельно?"
+        },
+        {
+          "id": "w-591dc41064621b02",
+          "legacy_id": "drill-04-050",
+          "code": "C-10",
+          "block": "C",
+          "deck": "drill-04",
+          "en": "Thanks, y'all. Have a good one!",
+          "ru": "Спасибо, всего доброго!"
+        }
+      ]
     }
   ],
-  "total_cards": 123,
-  "unique_cards": 121,
+  "total_cards": 173,
+  "unique_cards": 171,
   "warnings": []
 }
