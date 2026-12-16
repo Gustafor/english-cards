@@ -2,17 +2,37 @@
 
 /* Страница истории версий: тема, шрифт, язык и хронология. */
 
-const THEMES = ["classic", "dark", "forest", "sunset", "neon"];
-const FONTS = ["pixelify", "handjet", "mono"];
+const THEMES = [
+  "classic", "dark", "forest", "sunset", "neon",
+  "ocean", "sakura", "gameboy", "plum", "sky",
+];
+const FONTS = [
+  "pixelify", "handjet", "pressstart", "tiny5", "russo",
+  "play", "neucha", "oswald", "comfortaa", "mono",
+];
 
 function pick(value, allowed, fallback) {
   return allowed.includes(value) ? value : fallback;
 }
+function storeGet(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+function storeSet(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* хранилище недоступно — настройка просто не запомнится */
+  }
+}
 
 const state = {
-  lang: pick(localStorage.getItem("ec.lang"), ["ru", "en"], "ru"),
-  theme: pick(localStorage.getItem("ec.theme"), THEMES, "classic"),
-  font: pick(localStorage.getItem("ec.font"), FONTS, "pixelify"),
+  lang: pick(storeGet("ec.lang"), ["ru", "en"], "ru"),
+  theme: pick(storeGet("ec.theme"), THEMES, "classic"),
+  font: pick(storeGet("ec.font"), FONTS, "pixelify"),
 };
 
 const UI = {
@@ -48,9 +68,37 @@ const UI = {
 
 const RELEASES = [
   {
+    version: "1.4",
+    date: "2026-12-16",
+    current: true,
+    title: {
+      ru: "Публичный сайт, 10 тем, 10 шрифтов и викторина",
+      en: "Public site, 10 themes, 10 fonts and a quiz",
+    },
+    items: {
+      ru: [
+        "Сайт опубликован на GitHub Pages и открыт для всех: https://gustafor.github.io/english-cards/.",
+        "10 тем оформления (добавлены Ocean, Sakura, Game Boy, Plum, Sky) и 10 шрифтов (Press Start 2P, Tiny5, Russo One, Play, Neucha, Oswald, Comfortaa). Все шрифты лежат локально, с лицензиями OFL.",
+        "Новая активность — викторина: 10 вопросов, 4 варианта перевода, ответ мышью или клавишами 1–4. Лучший результат хранится в браузере и не смешивается с SRS.",
+        "Экспорт, импорт и сброс прогресса учитывают рекорды викторины.",
+        "Аудит публичного сайта: Content-Security-Policy, Open Graph и Twitter-карточка, og-image, apple-touch-icon, canonical, sitemap.xml и корректная страница 404 на вложенных адресах.",
+        "Доступность и приватность: контрастные цвета тем, подписи для скринридеров, кнопка «Повторить» при ошибке загрузки, безопасная работа при недоступном localStorage, без внешних запросов и трекеров.",
+        "Версия 1.4.",
+      ],
+      en: [
+        "The site is published on GitHub Pages and open to everyone: https://gustafor.github.io/english-cards/.",
+        "10 themes (Ocean, Sakura, Game Boy, Plum and Sky added) and 10 fonts (Press Start 2P, Tiny5, Russo One, Play, Neucha, Oswald, Comfortaa). All fonts are bundled locally with their OFL licenses.",
+        "A new activity — the quiz: 10 questions, 4 translation options, answered with a mouse or keys 1–4. The best score is kept in the browser and stays separate from SRS.",
+        "Export, import and reset now include quiz records.",
+        "Public site audit: Content-Security-Policy, Open Graph and Twitter card, og-image, apple-touch-icon, canonical, sitemap.xml and a working 404 page for nested paths.",
+        "Accessibility and privacy: contrast-checked theme colours, screen-reader labels, a Retry button on load errors, safe operation when localStorage is unavailable, no external requests or trackers.",
+        "Version 1.4.",
+      ],
+    },
+  },
+  {
     version: "1.3",
     date: "2026-12-15",
-    current: true,
     title: {
       ru: "Поиск, порядок и история сайта",
       en: "Search, order and site history",
@@ -238,17 +286,17 @@ function render() {
 
 $("theme-select").addEventListener("change", (event) => {
   state.theme = event.target.value;
-  localStorage.setItem("ec.theme", state.theme);
+  storeSet("ec.theme", state.theme);
   applyTheme();
 });
 $("font-select").addEventListener("change", (event) => {
   state.font = event.target.value;
-  localStorage.setItem("ec.font", state.font);
+  storeSet("ec.font", state.font);
   applyFont();
 });
 $("lang-toggle").addEventListener("click", () => {
   state.lang = state.lang === "ru" ? "en" : "ru";
-  localStorage.setItem("ec.lang", state.lang);
+  storeSet("ec.lang", state.lang);
   render();
 });
 

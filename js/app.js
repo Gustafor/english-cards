@@ -6,23 +6,57 @@ const MAX_BOX = 5;
 const PROGRESS_KEY = "ec.srs.cards";
 const MIGRATION_KEY = "ec.srs.version";
 const NEW_LIMIT_KEY = "ec.newLimit";
-const APP_VERSION = "1.3";
-const THEMES = ["classic", "dark", "forest", "sunset", "neon"];
-const FONTS = ["pixelify", "handjet", "mono"];
+const QUIZ_BEST_KEY = "ec.quiz.best";
+const QUIZ_SIZE = 10; // вопросов за один раунд викторины
+const APP_VERSION = "1.4";
+const THEMES = [
+  "classic", "dark", "forest", "sunset", "neon",
+  "ocean", "sakura", "gameboy", "plum", "sky",
+];
+const FONTS = [
+  "pixelify", "handjet", "pressstart", "tiny5", "russo",
+  "play", "neucha", "oswald", "comfortaa", "mono",
+];
 
 function pick(value, allowed, fallback) {
   return allowed.includes(value) ? value : fallback;
 }
 
+/* localStorage может быть недоступен (приватный режим, запрет cookies):
+   сайт продолжает работать, просто не запоминает настройки между визитами. */
+function storeGet(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+function storeSet(key, value) {
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch (err) {
+    console.warn("Не удалось сохранить настройки", err);
+    return false;
+  }
+}
+function storeRemove(key) {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    /* хранилище недоступно — удалять нечего */
+  }
+}
+
 const state = {
-  lang: pick(localStorage.getItem("ec.lang"), ["ru", "en"], "ru"),
-  theme: pick(localStorage.getItem("ec.theme"), THEMES, "classic"),
-  font: pick(localStorage.getItem("ec.font"), FONTS, "pixelify"),
+  lang: pick(storeGet("ec.lang"), ["ru", "en"], "ru"),
+  theme: pick(storeGet("ec.theme"), THEMES, "classic"),
+  font: pick(storeGet("ec.font"), FONTS, "pixelify"),
   decks: [],
   allCards: [],
   deckNumbers: new Map(),
   warnings: [],
-  mode: "browse", // browse | srs
+  mode: "browse", // browse | srs | quiz
   deckId: null,
   deckCards: [],
   viewCards: [],
@@ -34,6 +68,8 @@ const state = {
   tail: [],
   tailPhase: false,
   srsData: {},
+  quizBest: {},
+  quiz: null,
   flipped: false,
   sessionDone: false,
   srsEmpty: false,
@@ -95,7 +131,7 @@ function normalizeRecord(rec) {
 
 function loadProgress() {
   try {
-    const raw = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}");
+    const raw = JSON.parse(storeGet(PROGRESS_KEY) || "{}");
     return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
   } catch {
     return {};
@@ -103,17 +139,13 @@ function loadProgress() {
 }
 
 function saveProgressData(data) {
-  try {
-    localStorage.setItem(PROGRESS_KEY, JSON.stringify(data));
-  } catch (err) {
-    console.warn("Не удалось сохранить прогресс", err);
-  }
+  storeSet(PROGRESS_KEY, JSON.stringify(data));
 }
 
 /* Миграция старых ключей ec.srs.drill-* и ec.srs.all на глобальный прогресс. */
 function migrateProgress() {
   const data = loadProgress();
-  const marker = localStorage.getItem(MIGRATION_KEY);
+  const marker = storeGet(MIGRATION_KEY);
 
   // Чистим возможный мусор в новых данных.
   Object.entries(data).forEach(([id, rec]) => {
@@ -140,24 +172,51 @@ function migrateProgress() {
     };
 
     const oldKeys = [];
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (key && key.startsWith("ec.srs.") && key !== PROGRESS_KEY && key !== MIGRATION_KEY) {
-        oldKeys.push(key);
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith("ec.srs.") && key !== PROGRESS_KEY && key !== MIGRATION_KEY) {
+          oldKeys.push(key);
+        }
       }
+      oldKeys.forEach((key) => {
+        let obj = null;
+        try { obj = JSON.parse(localStorage.getItem(key) || "{}"); } catch { obj = null; }
+        if (!obj || typeof obj !== "object" || Array.isArray(obj)) return;
+        Object.entries(obj).forEach(([cardKey, rec]) => merge(cardKey, rec));
+      });
+      oldKeys.forEach((key) => localStorage.removeItem(key));
+    } catch {
+      /* хранилище недоступно — миграция не нужна */
     }
-    oldKeys.forEach((key) => {
-      let obj = null;
-      try { obj = JSON.parse(localStorage.getItem(key) || "{}"); } catch { obj = null; }
-      if (!obj || typeof obj !== "object" || Array.isArray(obj)) return;
-      Object.entries(obj).forEach(([cardKey, rec]) => merge(cardKey, rec));
-    });
-    oldKeys.forEach((key) => localStorage.removeItem(key));
-    localStorage.setItem(MIGRATION_KEY, "2");
+    storeSet(MIGRATION_KEY, "2");
   }
 
   state.srsData = data;
   saveProgressData(data);
+}
+
+/* Рекорды викторины: { deckId: { best, total } } */
+function normalizeQuizBest(raw) {
+  const out = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  Object.entries(raw).forEach(([deckId, rec]) => {
+    if (typeof deckId !== "string" || !deckId || !rec || typeof rec !== "object") return;
+    const best = Math.max(0, Math.round(Number(rec.best) || 0));
+    const total = Math.max(1, Math.round(Number(rec.total) || 0));
+    if (Number.isFinite(best) && Number.isFinite(total) && best <= total) {
+      out[deckId] = { best, total };
+    }
+  });
+  return out;
+}
+function loadQuizBest() {
+  let raw = null;
+  try { raw = JSON.parse(storeGet(QUIZ_BEST_KEY) || "{}"); } catch { raw = null; }
+  return normalizeQuizBest(raw);
+}
+function saveQuizBest() {
+  storeSet(QUIZ_BEST_KEY, JSON.stringify(state.quizBest));
 }
 
 function recordOf(card) {
@@ -251,9 +310,8 @@ function deckStats(cards) {
 
 function renderHome() {
   const list = $("deck-list");
+  if (!state.decks.length) return; // при ошибке загрузки список не трогаем
   list.innerHTML = "";
-
-  if (!state.decks.length) return;
 
   const rows = state.decks.map((deck) => ({
     id: deck.id,
@@ -276,8 +334,10 @@ function renderHome() {
 
     const meta = document.createElement("div");
     meta.className = "deck-meta";
+    const best = state.quizBest[row.id];
     meta.textContent = t("cardsN", stats.unique)
-      + (stats.counts[4] ? ` · ${stats.counts[4]} ${t("learned")}` : "");
+      + (stats.counts[4] ? ` · ${stats.counts[4]} ${t("learned")}` : "")
+      + (best ? ` · ${t("quizBestShort", best.best, best.total)}` : "");
 
     const statsRow = document.createElement("div");
     statsRow.className = "deck-stats";
@@ -309,7 +369,12 @@ function renderHome() {
     btnBrowse.className = "btn";
     btnBrowse.textContent = t("browse");
     btnBrowse.addEventListener("click", () => startBrowse(row.id));
+    const btnQuiz = document.createElement("button");
+    btnQuiz.className = "btn quiz";
+    btnQuiz.textContent = t("quiz");
+    btnQuiz.addEventListener("click", () => startQuiz(row.id));
     actions.append(btnLearn, btnRepeat, btnBrowse);
+    if (stats.unique >= 2) actions.append(btnQuiz);
 
     li.append(info, actions);
     list.append(li);
@@ -511,17 +576,25 @@ function renderBoxes(box) {
 
 function syncModeUI() {
   const srs = state.mode === "srs";
+  const quiz = state.mode === "quiz";
   const card = currentCard();
   const finished = srs && (state.sessionDone || state.srsEmpty);
 
-  $("browse-tools").classList.toggle("hidden", srs);
-  $("shuffle-btn").classList.toggle("hidden", srs);
-  $("btn-prev").classList.toggle("hidden", srs);
-  $("btn-next").classList.toggle("hidden", srs);
+  $("browse-tools").classList.toggle("hidden", srs || quiz);
+  $("shuffle-btn").classList.toggle("hidden", srs || quiz);
+  $("btn-prev").classList.toggle("hidden", srs || quiz);
+  $("btn-next").classList.toggle("hidden", srs || quiz);
   $("btn-know").classList.toggle("hidden", !srs || finished || !card);
   $("btn-dont").classList.toggle("hidden", !srs || finished || !card);
   $("box-indicator").classList.toggle("hidden", !srs || finished || !card);
   $("btn-undo").classList.toggle("hidden", !state.undo);
+
+  $("card").classList.toggle("hidden", quiz);
+  $("quiz-panel").classList.toggle("hidden", !quiz);
+  $("quiz-hint").classList.toggle("hidden", !quiz);
+  $("cards-hint").classList.toggle("hidden", quiz);
+  const q = state.quiz;
+  $("btn-quiz-next").classList.toggle("hidden", !quiz || !q || !(q.answered || q.done));
 }
 
 function updateCardAria(card) {
@@ -548,10 +621,8 @@ function updateCardAria(card) {
   $("card-back-face").setAttribute("aria-hidden", state.flipped ? "false" : "true");
 }
 
-function renderCard() {
-  const card = currentCard();
+function renderTopbar() {
   const deck = state.decks.find((d) => d.id === state.deckId);
-
   $("deck-title").textContent = state.deckId === "all"
     ? t("allDeck")
     : deck ? deckTitle(deck) : "";
@@ -562,6 +633,15 @@ function renderCard() {
   $("shuffle-btn").textContent = shuffleText;
   $("shuffle-btn").setAttribute("aria-label", `${shuffleText} — ${t("shuffleLabel")}`);
   $("shuffle-btn").setAttribute("aria-pressed", state.shuffle ? "true" : "false");
+}
+
+function renderCard() {
+  if (state.mode === "quiz") {
+    renderQuiz();
+    return;
+  }
+  renderTopbar();
+  const card = currentCard();
 
   $("card").classList.remove("flipped");
   state.flipped = false;
@@ -625,6 +705,7 @@ function renderCard() {
 }
 
 function flipCard() {
+  if (state.mode === "quiz") return;
   if (!currentCard()) return;
   state.flipped = !state.flipped;
   $("card").classList.toggle("flipped", state.flipped);
@@ -711,6 +792,214 @@ function undoAnswer() {
   renderCard();
 }
 
+/* ============ Викторина ============ */
+function uniqueCards(cards) {
+  const seen = new Set();
+  const out = [];
+  cards.forEach((card) => {
+    if (!seen.has(card.id)) {
+      seen.add(card.id);
+      out.push(card);
+    }
+  });
+  return out;
+}
+
+function buildQuizOptions(card, pool) {
+  const correctText = backText(card);
+  const seen = new Set([norm(correctText)]);
+  const distractors = [];
+  for (const other of shuffleArr(pool)) {
+    if (distractors.length >= 3) break;
+    if (!other || other.id === card.id) continue;
+    const text = backText(other);
+    const key = norm(text);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    distractors.push(text);
+  }
+  return shuffleArr([
+    { text: correctText, correct: true },
+    ...distractors.map((text) => ({ text, correct: false })),
+  ]);
+}
+
+function prepareQuizQuestion() {
+  const quiz = state.quiz;
+  const card = quiz && !quiz.done ? quiz.cards[quiz.index] : null;
+  if (!card) {
+    if (quiz) { quiz.options = []; quiz.picked = null; quiz.answered = false; }
+    return;
+  }
+  quiz.options = buildQuizOptions(card, quiz.pool);
+  quiz.picked = null;
+  quiz.answered = false;
+}
+
+function startQuiz(deckId) {
+  const pool = uniqueCards(getDeckCards(deckId));
+  if (pool.length < 2) return;
+  const total = Math.min(QUIZ_SIZE, pool.length);
+  const cards = shuffleArr(pool).slice(0, total);
+  const prev = state.quizBest[deckId] || null;
+
+  state.mode = "quiz";
+  state.deckId = deckId;
+  state.deckCards = getDeckCards(deckId);
+  state.viewCards = [];
+  state.order = [];
+  state.pos = 0;
+  state.search = "";
+  state.block = "all";
+  state.queue = [];
+  state.tail = [];
+  state.undo = null;
+  state.sessionDone = false;
+  state.srsEmpty = false;
+  state.flipped = false;
+  $("card").classList.remove("flipped");
+
+  state.quiz = {
+    deckId,
+    pool,
+    cards,
+    total,
+    index: 0,
+    score: 0,
+    answered: false,
+    picked: null,
+    options: [],
+    done: false,
+    best: prev ? prev.best : null,
+    bestTotal: prev ? prev.total : total,
+    newBest: false,
+  };
+  prepareQuizQuestion();
+
+  showScreen("cards");
+  renderQuiz();
+  const first = $("quiz-options").querySelector("button");
+  if (first) first.focus({ preventScroll: true });
+}
+
+function answerQuiz(index) {
+  const quiz = state.quiz;
+  if (!quiz || quiz.done || quiz.answered) return;
+  const option = quiz.options[index];
+  if (!option) return;
+  quiz.answered = true;
+  quiz.picked = index;
+  if (option.correct) quiz.score += 1;
+  renderQuiz();
+  const nextBtn = $("btn-quiz-next");
+  if (nextBtn && !nextBtn.classList.contains("hidden")) {
+    nextBtn.focus({ preventScroll: true });
+  }
+}
+
+function finishQuiz() {
+  const quiz = state.quiz;
+  if (!quiz) return;
+  const prev = state.quizBest[quiz.deckId] || null;
+  const isRecord = !prev || quiz.score > prev.best;
+  quiz.newBest = !!prev && quiz.score > prev.best;
+  if (isRecord) {
+    state.quizBest[quiz.deckId] = { best: quiz.score, total: quiz.total };
+    saveQuizBest();
+  }
+  const saved = state.quizBest[quiz.deckId] || { best: quiz.score, total: quiz.total };
+  quiz.best = saved.best;
+  quiz.bestTotal = saved.total;
+  quiz.done = true;
+  quiz.answered = false;
+  quiz.picked = null;
+  quiz.options = [];
+}
+
+function nextQuizStep() {
+  const quiz = state.quiz;
+  if (!quiz) return;
+  if (quiz.done) {
+    startQuiz(quiz.deckId); // «Ещё раз»
+    return;
+  }
+  if (!quiz.answered) return;
+  if (quiz.index + 1 >= quiz.total) {
+    finishQuiz();
+    renderQuiz();
+    const nextBtn = $("btn-quiz-next");
+    if (nextBtn) nextBtn.focus({ preventScroll: true });
+    return;
+  }
+  quiz.index += 1;
+  prepareQuizQuestion();
+  renderQuiz();
+  const first = $("quiz-options").querySelector("button");
+  if (first) first.focus({ preventScroll: true });
+}
+
+function renderQuiz() {
+  if (!state.quiz) return;
+  renderTopbar();
+  const quiz = state.quiz;
+  const promptLabel = $("quiz-prompt-label");
+  const prompt = $("quiz-prompt");
+  const optionsEl = $("quiz-options");
+  const feedback = $("quiz-feedback");
+  const nextBtn = $("btn-quiz-next");
+
+  if (quiz.done) {
+    $("progress").textContent = `${quiz.total} / ${quiz.total}`;
+    promptLabel.textContent = t("quizDoneLabel");
+    let summary = t("quizSummary", quiz.score, quiz.total);
+    if (quiz.best != null) summary += `\n${t("quizBestLine", quiz.best, quiz.bestTotal)}`;
+    prompt.textContent = summary;
+    optionsEl.innerHTML = "";
+    optionsEl.classList.add("hidden");
+    feedback.textContent = quiz.newBest ? t("quizNewBest") : "";
+    nextBtn.textContent = t("quizAgain");
+    nextBtn.classList.remove("hidden");
+    syncModeUI();
+    return;
+  }
+
+  const card = quiz.cards[quiz.index];
+  if (!card) return;
+  optionsEl.classList.remove("hidden");
+  promptLabel.textContent = t("quizPromptLabel");
+  prompt.textContent = faceText(card);
+  $("progress").textContent = t("quizQuestion", quiz.index + 1, quiz.total);
+
+  optionsEl.innerHTML = "";
+  quiz.options.forEach((option, index) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn quiz-option";
+    btn.textContent = option.text;
+    if (quiz.answered) {
+      btn.disabled = true;
+      if (option.correct) btn.classList.add("correct");
+      if (index === quiz.picked && !option.correct) btn.classList.add("wrong");
+    } else {
+      btn.addEventListener("click", () => answerQuiz(index));
+    }
+    optionsEl.append(btn);
+  });
+
+  if (quiz.answered) {
+    const correctOption = quiz.options.find((option) => option.correct);
+    const pickedOption = quiz.options[quiz.picked];
+    feedback.textContent = pickedOption && pickedOption.correct
+      ? t("quizCorrect")
+      : t("quizWrong", correctOption ? correctOption.text : "");
+  } else {
+    feedback.textContent = "";
+  }
+  nextBtn.textContent = quiz.index + 1 >= quiz.total ? t("quizResults") : t("quizNext");
+  nextBtn.classList.toggle("hidden", !quiz.answered);
+  syncModeUI();
+}
+
 /* ============ Экспорт, импорт, сброс ============ */
 function exportProgress() {
   const bundle = {
@@ -718,6 +1007,7 @@ function exportProgress() {
     version: APP_VERSION,
     exported: new Date().toISOString(),
     cards: state.srsData,
+    quiz: state.quizBest,
   };
   const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
@@ -733,10 +1023,11 @@ function exportProgress() {
 async function importProgress(file) {
   try {
     const parsed = JSON.parse(await file.text());
-    const source = parsed && typeof parsed === "object" && !Array.isArray(parsed)
-      && parsed.cards && typeof parsed.cards === "object" && !Array.isArray(parsed.cards)
-      ? parsed.cards
-      : parsed;
+    const isObject = !!parsed && typeof parsed === "object" && !Array.isArray(parsed);
+    const isBundle = isObject && !!parsed.cards && typeof parsed.cards === "object" && !Array.isArray(parsed.cards);
+    // Похоже на экспорт, но поле cards повреждено — не затираем прогресс пустым импортом.
+    if (isObject && "cards" in parsed && !isBundle) throw new Error("bad format");
+    const source = isBundle ? parsed.cards : parsed;
     if (!source || typeof source !== "object" || Array.isArray(source)) {
       throw new Error("bad format");
     }
@@ -748,11 +1039,21 @@ async function importProgress(file) {
       }
     });
 
+    // В новых экспортах есть рекорды викторины; в старых — только карточки.
+    const quiz = isBundle && parsed.quiz && typeof parsed.quiz === "object"
+      && !Array.isArray(parsed.quiz)
+      ? normalizeQuizBest(parsed.quiz)
+      : null;
+
     const count = Object.keys(cleaned).length;
     if (!confirm(t("importConfirm", count))) return;
 
     state.srsData = cleaned;
     saveProgressData(cleaned);
+    if (quiz) {
+      state.quizBest = quiz;
+      saveQuizBest();
+    }
     state.undo = null;
     state.sessionDone = false;
     state.srsEmpty = false;
@@ -769,6 +1070,8 @@ function resetProgress() {
   if (!confirm(t("resetConfirm"))) return;
   state.srsData = {};
   saveProgressData({});
+  state.quizBest = {};
+  saveQuizBest();
   state.undo = null;
   state.sessionDone = false;
   state.srsEmpty = false;
@@ -787,6 +1090,7 @@ function bindEvents() {
 
   $("btn-back").addEventListener("click", () => {
     state.mode = "browse";
+    state.quiz = null;
     state.queue = [];
     state.tail = [];
     state.undo = null;
@@ -820,28 +1124,39 @@ function bindEvents() {
   });
 
   $("direction-toggle").addEventListener("click", () => {
+    if (state.mode === "quiz") {
+      const quiz = state.quiz;
+      // Во время викторины направление меняем только до ответа на вопрос.
+      if (!quiz || quiz.done || quiz.answered) return;
+      state.direction = state.direction === "en-ru" ? "ru-en" : "en-ru";
+      prepareQuizQuestion();
+      renderQuiz();
+      return;
+    }
     state.direction = state.direction === "en-ru" ? "ru-en" : "en-ru";
     renderCard();
   });
 
+  $("btn-quiz-next").addEventListener("click", nextQuizStep);
+
   $("theme-select").addEventListener("change", (event) => {
     state.theme = event.target.value;
-    localStorage.setItem("ec.theme", state.theme);
+    storeSet("ec.theme", state.theme);
     applyTheme();
   });
   $("font-select").addEventListener("change", (event) => {
     state.font = event.target.value;
-    localStorage.setItem("ec.font", state.font);
+    storeSet("ec.font", state.font);
     applyFont();
   });
   $("lang-toggle").addEventListener("click", () => {
     state.lang = state.lang === "ru" ? "en" : "ru";
-    localStorage.setItem("ec.lang", state.lang);
+    storeSet("ec.lang", state.lang);
     applyLang();
   });
 
   $("new-limit").addEventListener("change", (event) => {
-    localStorage.setItem(NEW_LIMIT_KEY, event.target.value);
+    storeSet(NEW_LIMIT_KEY, event.target.value);
   });
 
   $("card-search").addEventListener("input", (event) => {
@@ -874,14 +1189,27 @@ function bindKeyboard() {
 
     // Пробел всегда переворачивает карточку, но не мешает вводу в поля.
     // На кнопках пробел не активирует их — для кнопок есть Enter и цифры 1/2.
+    // В викторине пробел не перехватываем: он нажимает выбранную кнопку ответа.
     if (event.code === "Space" || event.key === " ") {
-      if (isTyping(target)) return;
+      if (isTyping(target) || state.mode === "quiz") return;
       event.preventDefault();
       flipCard();
       return;
     }
 
     if (isTyping(target)) return;
+
+    const digitMatch = /^(?:Digit|Numpad)([1-4])$/.exec(event.code || "");
+    const digitKey = /^[1-4]$/.test(event.key || "") ? event.key : null;
+    const quizDigit = digitMatch ? digitMatch[1] : digitKey;
+
+    if (state.mode === "quiz") {
+      if (quizDigit) {
+        event.preventDefault();
+        answerQuiz(Number(quizDigit) - 1);
+      }
+      return;
+    }
 
     if ((event.code === "ArrowRight" || event.key === "ArrowRight") && state.mode === "browse") {
       event.preventDefault();
@@ -925,18 +1253,8 @@ async function loadCardsData() {
   throw lastError || new Error("cards source unavailable");
 }
 
-async function init() {
-  const savedLimit = localStorage.getItem(NEW_LIMIT_KEY);
-  if (savedLimit && [...$("new-limit").options].some((option) => option.value === savedLimit)) {
-    $("new-limit").value = savedLimit;
-  }
-
-  applyTheme();
-  applyFont();
-  bindEvents();
-  bindKeyboard();
-  applyLang();
-
+async function loadData() {
+  const list = $("deck-list");
   try {
     const data = await loadCardsData();
 
@@ -964,13 +1282,37 @@ async function init() {
     applyLang();
   } catch (err) {
     console.error(err);
-    const list = $("deck-list");
     list.innerHTML = "";
     const li = document.createElement("li");
-    li.className = "deck-item";
-    li.textContent = t("error") + err.message;
+    li.className = "deck-item load-error";
+    const message = document.createElement("p");
+    message.textContent = t("error") + (err && err.message ? err.message : "");
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "btn";
+    retry.textContent = t("retry");
+    retry.addEventListener("click", () => {
+      retry.disabled = true;
+      loadData();
+    });
+    li.append(message, retry);
     list.append(li);
   }
+}
+
+async function init() {
+  const savedLimit = storeGet(NEW_LIMIT_KEY);
+  if (savedLimit && [...$("new-limit").options].some((option) => option.value === savedLimit)) {
+    $("new-limit").value = savedLimit;
+  }
+
+  state.quizBest = loadQuizBest();
+  applyTheme();
+  applyFont();
+  bindEvents();
+  bindKeyboard();
+  applyLang();
+  await loadData();
 }
 
 init();

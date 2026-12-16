@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://gustafor.github.io/english-cards/sitemap.xml
