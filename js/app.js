@@ -11,7 +11,7 @@ const TEXT_SIZE_DEFAULT = 2;
 const TEXT_SIZE_STEPS = 5;
 const QUIZ_BEST_KEY = "ec.quiz.best";
 const QUIZ_SIZE = 10; // вопросов за один раунд викторины
-const APP_VERSION = "1.6";
+const APP_VERSION = "1.7";
 const THEMES = [
   "classic", "dark", "forest", "sunset", "neon",
   "ocean", "sakura", "gameboy", "plum", "sky",
@@ -76,7 +76,6 @@ const state = {
   viewCards: [],
   order: [],
   direction: "en-ru",
-  shuffle: false,
   pos: 0,
   queue: [],
   tail: [],
@@ -492,22 +491,6 @@ function rebuildView(keepCurrent) {
   });
 
   state.viewCards = filtered;
-
-  if (state.shuffle) {
-    const indices = filtered.map((_, index) => index);
-    state.order = shuffleArr(indices);
-    if (current) {
-      const index = filtered.indexOf(current);
-      if (index >= 0) {
-        state.order = [index, ...state.order.filter((item) => item !== index)];
-        state.pos = 0;
-        return;
-      }
-    }
-    state.pos = 0;
-    return;
-  }
-
   state.order = filtered.map((_, index) => index);
   const index = current ? filtered.indexOf(current) : -1;
   state.pos = index >= 0 ? index : 0;
@@ -519,7 +502,6 @@ function startBrowse(deckId) {
   state.deckCards = getDeckCards(deckId);
   state.search = "";
   state.block = "all";
-  state.shuffle = false;
   state.pos = 0;
   state.queue = [];
   state.tail = [];
@@ -567,18 +549,24 @@ function buildSrsQueue(cards, forceAll) {
   const list = [...unique.values()];
   if (forceAll) return shuffleArr(list);
 
+  // «Учить» идёт по порядку колоды: без перемешивания. Лимит новых
+  // применяется к первым новым карточкам в этом порядке.
   const today = localToday();
-  const due = [];
-  const fresh = [];
+  const limit = getNewLimit();
+  let freshCount = 0;
+  const queue = [];
   list.forEach((card) => {
     const rec = state.srsData[card.id];
-    if (!rec) fresh.push(card);
-    else if (rec.due <= today) due.push(card);
+    if (!rec) {
+      if (limit === Infinity || freshCount < limit) {
+        queue.push(card);
+        freshCount += 1;
+      }
+    } else if (rec.due <= today) {
+      queue.push(card);
+    }
   });
-
-  const limit = getNewLimit();
-  const newPart = shuffleArr(fresh);
-  return [...shuffleArr(due), ...(limit === Infinity ? newPart : newPart.slice(0, limit))];
+  return queue;
 }
 
 function startSRS(deckId, forceAll, presetCards) {
@@ -686,7 +674,6 @@ function syncModeUI() {
     : 0;
 
   $("browse-tools").classList.toggle("hidden", srs || quiz);
-  $("shuffle-btn").classList.toggle("hidden", srs || quiz);
   $("btn-prev").classList.toggle("hidden", srs || quiz);
   $("btn-next").classList.toggle("hidden", srs || quiz);
   $("btn-know").classList.toggle("hidden", !srs || finished || !card);
@@ -739,10 +726,6 @@ function renderTopbar() {
   const dirText = state.direction === "en-ru" ? "EN→RU" : "RU→EN";
   $("direction-toggle").textContent = dirText;
   $("direction-toggle").setAttribute("aria-label", `${dirText} — ${t("directionLabel")}`);
-  const shuffleText = t(state.shuffle ? "order" : "shuffle");
-  $("shuffle-btn").textContent = shuffleText;
-  $("shuffle-btn").setAttribute("aria-label", `${shuffleText} — ${t("shuffleLabel")}`);
-  $("shuffle-btn").setAttribute("aria-pressed", state.shuffle ? "true" : "false");
 }
 
 function renderCard() {
@@ -869,8 +852,9 @@ function srsAnswer(ok) {
   state.queue.shift();
 
   if (!state.queue.length && state.tail.length) {
-    // Повтор ошибок: коробку здесь уже не повышаем, сессия не зацикливается.
-    state.queue = shuffleArr(state.tail);
+    // Повтор ошибок: коробку здесь не повышаем, сессия не зацикливается.
+    // В «Учить» порядок сохраняется, перемешиваем только «Повторить» и квиз.
+    state.queue = state.tail.slice();
     state.tail = [];
     state.tailPhase = true;
   }
@@ -1164,28 +1148,6 @@ function bindEvents() {
     state.flipped = false;
     showScreen("home");
     renderHome();
-  });
-
-  $("shuffle-btn").addEventListener("click", () => {
-    if (state.mode !== "browse") return;
-    const current = currentCard();
-    state.shuffle = !state.shuffle;
-
-    if (state.shuffle) {
-      state.order = shuffleArr(state.viewCards.map((_, index) => index));
-      if (current) {
-        const index = state.viewCards.indexOf(current);
-        if (index >= 0) {
-          state.order = [index, ...state.order.filter((item) => item !== index)];
-        }
-      }
-      state.pos = 0;
-    } else {
-      state.order = state.viewCards.map((_, index) => index);
-      const index = current ? state.viewCards.indexOf(current) : -1;
-      state.pos = index >= 0 ? index : 0;
-    }
-    renderCard();
   });
 
   $("direction-toggle").addEventListener("click", () => {

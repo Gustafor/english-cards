@@ -73,9 +73,57 @@ const UI = {
 
 const RELEASES = [
   {
+    version: "1.7",
+    date: "2026-12-17",
+    current: true,
+    title: {
+      ru: "Учить — по порядку, перемешка только в викторине и повторе",
+      en: "Learn in order, shuffle only in the quiz and Review",
+    },
+    items: {
+      ru: [
+        "Кнопка «Учить» теперь ведёт карточки последовательно, в порядке колоды: без случайного перемешивания. Лимит новых карточек применяется к первым новым карточкам в этом порядке.",
+        "Повтор ошибок в конце сессии тоже идёт в порядке появления ошибок, без перемешивания.",
+        "«Повторить» по-прежнему перемешивает всю колоду, а викторина перемешивает вопросы и варианты ответов — это единственные места, где есть случайный порядок.",
+        "В режиме «Листать» убрана кнопка «Вразнобой»: просмотр всегда идёт последовательно; поиск и фильтр по блокам сохранены.",
+        "Версия 1.7.",
+      ],
+      en: [
+        "The Learn button now walks through cards sequentially, in deck order, with no random shuffle. The new-card limit applies to the first new cards in that order.",
+        "Mistake review at the end of a session also follows the order in which mistakes appeared, without shuffling.",
+        "Review still shuffles the whole deck, and the quiz shuffles questions and answer options — these are the only places with a random order.",
+        "The Shuffle button has been removed from Browse: browsing is always sequential; search and block filters remain.",
+        "Version 1.7.",
+      ],
+    },
+  },
+  {
+    version: "1.8",
+    planned: true,
+    title: {
+      ru: "План: 5 корзин и ожившие ответы",
+      en: "Plan: 5 baskets and lively answers",
+    },
+    items: {
+      ru: [
+        "Это предложение и план на будущее, а не реализованная версия: состав и сроки ещё обсуждаются.",
+        "5 анимированных корзин SRS в «Общей колоде»: корзина №1 собирает ошибки со всех тренировок, остальные — карточки по срокам повторения; после ответа карточка красиво перелетает в нужную корзину. Для каждой колоды отдельно — быстрый повтор только её ошибочных карт.",
+        "Анимации за ответы в викторине: персонаж прыгает или идёт вперёд за правильный ответ и реагирует на ошибку; серия верных ответов. Варианты исполнения (пиксельные спрайты, Lottie/Rive, короткие видео) разобраны в отдельном плане проекта и ещё обсуждаются.",
+        "Оставшиеся лёгкие улучшения: свайпы в режиме «Листать», озвучка английской фразы системным голосом и запоминание направления перевода.",
+        "Статус: план-предложение, не реализовано.",
+      ],
+      en: [
+        "This is a proposal and a future plan, not a released version: scope and timing are still under discussion.",
+        "5 animated SRS baskets in the All cards deck: basket #1 collects mistakes from every training, the others hold cards by review interval; after an answer the card flies neatly into the right basket. Each deck also gets a quick review of just its own missed cards.",
+        "Quiz answer animations: a character jumps or walks forward for a correct answer and reacts to a mistake; a correct streak. Implementation options (pixel sprites, Lottie/Rive, short videos) are explored in a separate project plan and are still under discussion.",
+        "Remaining lightweight improvements: swipe navigation in Browse, spoken English phrases via a system voice, and a remembered translation direction.",
+        "Status: proposal only, not implemented.",
+      ],
+    },
+  },
+  {
     version: "1.6",
     date: "2026-12-16",
-    current: true,
     title: {
       ru: "Две оболочки, прогресс-бар и повтор ошибок",
       en: "Two shells, a progress bar and mistake review",
@@ -96,30 +144,6 @@ const RELEASES = [
         "Added a session progress bar for SRS and the quiz: it shows how far you have progressed, updates after every answer and is available to screen readers.",
         "Added A−/A+ controls for card and quiz question text size: 5 steps, stored in ec.textSize.",
         "The shells and new controls are adapted for 320/375 px; contrast, keyboard access, prefers-reduced-motion, CSP and zero external requests were checked. Version 1.6.",
-      ],
-    },
-  },
-  {
-    version: "1.7",
-    planned: true,
-    title: {
-      ru: "План: 5 корзин и ожившие ответы",
-      en: "Plan: 5 baskets and lively answers",
-    },
-    items: {
-      ru: [
-        "Это предложение и план на будущее, а не реализованная версия: состав и сроки ещё обсуждаются.",
-        "5 анимированных корзин SRS в «Общей колоде»: корзина №1 собирает ошибки со всех тренировок, остальные — карточки по срокам повторения; после ответа карточка красиво перелетает в нужную корзину. Для каждой колоды отдельно — быстрый повтор только её ошибочных карт.",
-        "Анимации за ответы в викторине: персонаж прыгает или идёт вперёд за правильный ответ и реагирует на ошибку; серия верных ответов. Варианты исполнения (пиксельные спрайты, Lottie/Rive, короткие видео) разобраны в отдельном плане проекта и ещё обсуждаются.",
-        "Оставшиеся лёгкие улучшения: свайпы в режиме «Листать», озвучка английской фразы системным голосом и запоминание направления перевода.",
-        "Статус: план-предложение, не реализовано.",
-      ],
-      en: [
-        "This is a proposal and a future plan, not a released version: scope and timing are still under discussion.",
-        "5 animated SRS baskets in the All cards deck: basket #1 collects mistakes from every training, the others hold cards by review interval; after an answer the card flies neatly into the right basket. Each deck also gets a quick review of just its own missed cards.",
-        "Quiz answer animations: a character jumps or walks forward for a correct answer and reacts to a mistake; a correct streak. Implementation options (pixel sprites, Lottie/Rive, short videos) are explored in a separate project plan and are still under discussion.",
-        "Remaining lightweight improvements: swipe navigation in Browse, spoken English phrases via a system voice, and a remembered translation direction.",
-        "Status: proposal only, not implemented.",
       ],
     },
   },

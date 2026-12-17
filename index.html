@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="English Cards — пиксельные карточки для изучения английского языка: 4 тренировки (включая бонусную «В кафе и ресторане») и общая колода, интервальное повторение, викторина, 10 тем, 10 шрифтов и 2 оболочки интерфейса. Работает офлайн, без регистрации.">
+  <meta name="description" content="English Cards — пиксельные карточки для изучения английского языка: 4 тренировки (включая бонусную «В кафе и ресторане») и общая колода, последовательное изучение и интервальное повторение, викторина, 10 тем, 10 шрифтов и 2 оболочки интерфейса. Работает офлайн, без регистрации.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="https://gustafor.github.io/english-cards/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="English Cards">
   <meta property="og:title" content="English Cards — пиксельные карточки для английского">
-  <meta property="og:description" content="4 тренировки (включая бонусную «В кафе и ресторане») и общая колода, интервальное повторение, викторина, 10 пиксельных тем, 10 шрифтов и 2 оболочки интерфейса. Бесплатно, офлайн, без регистрации.">
+  <meta property="og:description" content="4 тренировки (включая бонусную «В кафе и ресторане») и общая колода, последовательное изучение и интервальное повторение, викторина, 10 пиксельных тем, 10 шрифтов и 2 оболочки интерфейса. Бесплатно, офлайн, без регистрации.">
   <meta property="og:url" content="https://gustafor.github.io/english-cards/">
   <meta property="og:image" content="https://gustafor.github.io/english-cards/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
   <title>English Cards</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%233b6ea5'/%3E%3Crect x='3' y='2' width='10' height='12' fill='%23fffef5'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=16">
+  <link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body>
   <header>
@@ -104,7 +104,6 @@
         <button id="btn-back" class="btn" title="Back" data-i18n-title="backLabel" aria-label="Back">◀</button>
         <span id="deck-title" class="deck-title"></span>
         <span id="progress" class="progress" aria-live="polite"></span>
-        <button id="shuffle-btn" class="btn" data-i18n="shuffle">Вразнобой</button>
         <button id="direction-toggle" class="btn" title="Direction" data-i18n-title="directionLabel" aria-label="Direction">EN→RU</button>
         <div id="text-size" class="text-size" role="group" aria-label="Размер текста">
           <button id="text-smaller" class="btn small" type="button" title="Уменьшить текст" aria-label="Уменьшить текст">A−</button>
@@ -166,16 +165,16 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p class="footer-title">English Cards <span id="app-version" class="version">v1.6</span></p>
+      <p class="footer-title">English Cards <span id="app-version" class="version">v1.7</span></p>
       <p data-i18n="footerAbout">Сайт с карточками для изучения английского языка.</p>
       <p><span data-i18n="footerAuthor">Автор:</span> <a href="https://github.com/Gustafor" rel="noopener noreferrer">@Gustafor</a></p>
       <p><a href="revisions.html" data-i18n="footerRevisions">История версий</a></p>
     </div>
   </footer>
 
-  <script src="js/skins.js?v=16"></script>
-  <script src="js/i18n.js?v=16"></script>
-  <script src="js/pixelart.js?v=16"></script>
-  <script src="js/app.js?v=16"></script>
+  <script src="js/skins.js?v=17"></script>
+  <script src="js/i18n.js?v=17"></script>
+  <script src="js/pixelart.js?v=17"></script>
+  <script src="js/app.js?v=17"></script>
 </body>
 </html>
