@@ -10,12 +10,36 @@
   <title>404 — Карточка заблудилась · English Cards</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%233b6ea5'/%3E%3Crect x='3' y='2' width='10' height='12' fill='%23fffef5'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="/english-cards/apple-touch-icon.png">
-  <link rel="stylesheet" href="/english-cards/css/style.css?v=18">
+  <link rel="stylesheet" href="/english-cards/css/style.css?v=19">
 </head>
 <body class="nf-page">
   <header>
     <h1 class="logo"><a href="/english-cards/">English Cards</a></h1>
     <div class="controls">
+      <select id="theme-select" title="Тема" aria-label="Тема">
+        <option value="classic">Classic</option>
+        <option value="dark">Dark</option>
+        <option value="forest">Forest</option>
+        <option value="sunset">Sunset</option>
+        <option value="neon">Neon</option>
+        <option value="ocean">Ocean</option>
+        <option value="sakura">Sakura</option>
+        <option value="gameboy">Game Boy</option>
+        <option value="plum">Plum</option>
+        <option value="sky">Sky</option>
+      </select>
+      <select id="font-select" title="Шрифт" aria-label="Шрифт">
+        <option value="pixelify">Pixelify Sans</option>
+        <option value="handjet">Handjet</option>
+        <option value="pressstart">Press Start 2P</option>
+        <option value="tiny5">Tiny5</option>
+        <option value="russo">Russo One</option>
+        <option value="play">Play</option>
+        <option value="neucha">Neucha</option>
+        <option value="oswald">Oswald</option>
+        <option value="comfortaa">Comfortaa</option>
+        <option value="mono">Mono</option>
+      </select>
       <button id="nf-lang" class="btn small" type="button" title="Переключить на английский" aria-label="EN — Переключить на английский">EN</button>
       <div class="skin-picker">
         <button id="skin-toggle" class="btn skin-toggle" type="button" aria-expanded="false" aria-controls="skin-menu">
@@ -88,7 +112,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p class="footer-title">English Cards <span class="version">v1.8</span></p>
+      <p class="footer-title">English Cards <span class="version">v1.9</span></p>
       <p data-nf="footerAbout">Сайт с карточками для изучения английского языка.</p>
       <p><span data-nf="footerAuthorLabel">Автор:</span> <a href="https://github.com/Gustafor" rel="noopener noreferrer">@Gustafor</a></p>
       <p>
@@ -103,8 +127,8 @@
     </div>
   </footer>
 
-  <script src="/english-cards/js/skins.js?v=18"></script>
-  <script src="/english-cards/js/analytics.js?v=18"></script>
-  <script src="/english-cards/js/notfound.js?v=18"></script>
+  <script src="/english-cards/js/skins.js?v=19"></script>
+  <script src="/english-cards/js/analytics.js?v=19"></script>
+  <script src="/english-cards/js/notfound.js?v=19"></script>
 </body>
 </html>

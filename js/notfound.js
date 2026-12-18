@@ -3,15 +3,6 @@
 /* Страница 404: тема, шрифт и язык из настроек сайта + переворачивающаяся
    заблудившаяся карточка. Работает без внешних запросов. */
 (function initNotFound() {
-  const THEMES = [
-    "classic", "dark", "forest", "sunset", "neon",
-    "ocean", "sakura", "gameboy", "plum", "sky",
-  ];
-  const FONTS = [
-    "pixelify", "handjet", "pressstart", "tiny5", "russo",
-    "play", "neucha", "oswald", "comfortaa", "mono",
-  ];
-
   function storeGet(key) {
     try { return localStorage.getItem(key); } catch { return null; }
   }
@@ -24,9 +15,6 @@
 
   const state = {
     lang: pick(storeGet("ec.lang"), ["ru", "en"], "ru"),
-    theme: pick(storeGet("ec.theme"), THEMES, "classic"),
-    font: pick(storeGet("ec.font"), FONTS, "pixelify"),
-    skin: window.EC_SKINS ? window.EC_SKINS.get() : "classic",
   };
 
   const T = {
@@ -36,6 +24,8 @@
       switchLabel: "Переключить на английский",
       kicker: "Ошибка 404 · страница не найдена",
       heading: "Карточка заблудилась",
+      themeLabel: "Тема",
+      fontLabel: "Шрифт",
       lead: "Такой страницы нет: возможно, ссылка устарела или в адресе опечатка. Зато все карточки на месте — можно вернуться и продолжить.",
       lostLabel: "потерялась",
       quip0: "Кажется, эта карточка выпала из колоды. Нажмите на неё — вдруг найдётся?",
@@ -67,6 +57,8 @@
       switchLabel: "Switch to Russian",
       kicker: "Error 404 · page not found",
       heading: "The card got lost",
+      themeLabel: "Theme",
+      fontLabel: "Font",
       lead: "This page doesn't exist: the link may be outdated or mistyped. All the cards are safe, though — head back and keep going.",
       lostLabel: "lost",
       quip0: "Looks like this card fell out of the deck. Click it — maybe it will turn up?",
@@ -98,6 +90,8 @@
   const langBtn = document.getElementById("nf-lang");
   const flipBtn = document.getElementById("nf-flip");
   const quip = document.getElementById("nf-quip");
+  const themeSelect = document.getElementById("theme-select");
+  const fontSelect = document.getElementById("font-select");
   const desc = document.querySelector('meta[name="description"]');
   if (!scene || !langBtn || !flipBtn || !quip) return;
 
@@ -129,6 +123,15 @@
     langBtn.title = dict.switchLabel;
     langBtn.setAttribute("aria-label", `${langBtn.textContent} — ${dict.switchLabel}`);
 
+    if (themeSelect) {
+      themeSelect.title = dict.themeLabel;
+      themeSelect.setAttribute("aria-label", dict.themeLabel);
+    }
+    if (fontSelect) {
+      fontSelect.title = dict.fontLabel;
+      fontSelect.setAttribute("aria-label", dict.fontLabel);
+    }
+
     flipBtn.textContent = flipped ? dict.unflip : dict.flip;
     flipBtn.setAttribute("aria-pressed", flipped ? "true" : "false");
     quip.textContent = currentQuip();
@@ -158,21 +161,5 @@
     renderTexts();
   });
 
-  document.addEventListener("ec:skinchange", (event) => {
-    state.skin = event.detail.skin;
-    document.documentElement.dataset.theme = state.skin === "classic"
-      ? state.theme
-      : "classic";
-    document.documentElement.dataset.font = state.skin === "classic"
-      ? state.font
-      : "skin";
-  });
-
-  document.documentElement.dataset.theme = state.skin === "classic"
-    ? state.theme
-    : "classic";
-  document.documentElement.dataset.font = state.skin === "classic"
-    ? state.font
-    : "skin";
   renderTexts();
 })();

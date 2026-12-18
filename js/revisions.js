@@ -2,15 +2,6 @@
 
 /* Страница истории версий: тема, шрифт, язык и хронология. */
 
-const THEMES = [
-  "classic", "dark", "forest", "sunset", "neon",
-  "ocean", "sakura", "gameboy", "plum", "sky",
-];
-const FONTS = [
-  "pixelify", "handjet", "pressstart", "tiny5", "russo",
-  "play", "neucha", "oswald", "comfortaa", "mono",
-];
-
 function pick(value, allowed, fallback) {
   return allowed.includes(value) ? value : fallback;
 }
@@ -31,9 +22,6 @@ function storeSet(key, value) {
 
 const state = {
   lang: pick(storeGet("ec.lang"), ["ru", "en"], "ru"),
-  theme: pick(storeGet("ec.theme"), THEMES, "classic"),
-  font: pick(storeGet("ec.font"), FONTS, "pixelify"),
-  skin: window.EC_SKINS ? window.EC_SKINS.get() : "classic",
 };
 
 const UI = {
@@ -77,7 +65,7 @@ const UI = {
 
 const RELEASES = [
   {
-    version: "1.9",
+    version: "1.10",
     planned: true,
     title: {
       ru: "План: 5 корзин и ожившие ответы",
@@ -101,9 +89,35 @@ const RELEASES = [
     },
   },
   {
-    version: "1.8",
+    version: "1.9",
     date: "2026-12-18",
     current: true,
+    title: {
+      ru: "Оформление переезжает на все страницы",
+      en: "Appearance travels across every page",
+    },
+    items: {
+      ru: [
+        "Тема, шрифт и оболочка теперь хранятся в одном модуле skins.js и применяются на главной, истории версий, 404, «Статистике» и «Приватности».",
+        "При переходе между страницами сохраняются выбранная тема, шрифт и оболочка. Возврат из «Дуо» или «Тетради» в «Классику» восстанавливает прежнюю тему и прежний шрифт.",
+        "Переключатели темы, шрифта и оболочки добавлены на 404, «Статистику» и «Приватность»: на каждой странице один и тот же набор контролов.",
+        "В «Дуо» и «Тетради» тема и шрифт по-прежнему скрыты, потому что палитру и типографику задаёт оболочка; сохранённые значения при этом не перезаписываются.",
+        "Настройки синхронизируются между вкладками. Если localStorage недоступен, сайт работает с оформлением по умолчанию и не теряет остальные функции.",
+        "Версия 1.9.",
+      ],
+      en: [
+        "Theme, font and shell now live in one module, skins.js, and are applied on the home page, version history, 404, Statistics and Privacy.",
+        "The selected theme, font and shell persist when moving between pages. Returning from Duo or Notebook to Classic restores the previous theme and font.",
+        "Theme, font and shell controls are added to 404, Statistics and Privacy: every page now has the same set of controls.",
+        "In Duo and Notebook the theme and font controls stay hidden because the shell defines the palette and typography; the saved values are not overwritten.",
+        "Settings sync between tabs. If localStorage is unavailable, the site falls back to the default appearance and keeps all other features.",
+        "Version 1.9.",
+      ],
+    },
+  },
+  {
+    version: "1.8",
+    date: "2026-12-18",
     title: {
       ru: "Приватная статистика и аккуратные обещания",
       en: "Private analytics and honest promises",
@@ -342,19 +356,6 @@ const RELEASES = [
 const $ = (id) => document.getElementById(id);
 const text = (key) => UI[state.lang][key];
 
-function applyTheme() {
-  document.documentElement.dataset.theme = state.skin === "classic"
-    ? state.theme
-    : "classic";
-  $("theme-select").value = state.theme;
-}
-function applyFont() {
-  document.documentElement.dataset.font = state.skin === "classic"
-    ? state.font
-    : "skin";
-  $("font-select").value = state.font;
-}
-
 function render() {
   document.documentElement.lang = state.lang;
   document.title = text("title");
@@ -441,27 +442,10 @@ function render() {
   });
 }
 
-$("theme-select").addEventListener("change", (event) => {
-  state.theme = event.target.value;
-  storeSet("ec.theme", state.theme);
-  applyTheme();
-});
-$("font-select").addEventListener("change", (event) => {
-  state.font = event.target.value;
-  storeSet("ec.font", state.font);
-  applyFont();
-});
-document.addEventListener("ec:skinchange", (event) => {
-  state.skin = event.detail.skin;
-  applyTheme();
-  applyFont();
-});
 $("lang-toggle").addEventListener("click", () => {
   state.lang = state.lang === "ru" ? "en" : "ru";
   storeSet("ec.lang", state.lang);
   render();
 });
 
-applyTheme();
-applyFont();
 render();

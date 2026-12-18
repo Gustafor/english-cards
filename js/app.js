@@ -11,15 +11,7 @@ const TEXT_SIZE_DEFAULT = 2;
 const TEXT_SIZE_STEPS = 5;
 const QUIZ_BEST_KEY = "ec.quiz.best";
 const QUIZ_SIZE = 10; // вопросов за один раунд викторины
-const APP_VERSION = "1.8";
-const THEMES = [
-  "classic", "dark", "forest", "sunset", "neon",
-  "ocean", "sakura", "gameboy", "plum", "sky",
-];
-const FONTS = [
-  "pixelify", "handjet", "pressstart", "tiny5", "russo",
-  "play", "neucha", "oswald", "comfortaa", "mono",
-];
+const APP_VERSION = "1.9";
 
 function pick(value, allowed, fallback) {
   return allowed.includes(value) ? value : fallback;
@@ -62,9 +54,6 @@ function readTextSize() {
 
 const state = {
   lang: pick(storeGet("ec.lang"), ["ru", "en"], "ru"),
-  theme: pick(storeGet("ec.theme"), THEMES, "classic"),
-  font: pick(storeGet("ec.font"), FONTS, "pixelify"),
-  skin: window.EC_SKINS ? window.EC_SKINS.get() : "classic",
   textSize: readTextSize(),
   decks: [],
   allCards: [],
@@ -241,19 +230,6 @@ function saveProgress() {
 }
 
 /* ============ Оформление и язык ============ */
-function applyTheme() {
-  const classical = state.skin === "classic";
-  document.documentElement.dataset.theme = classical ? state.theme : "classic";
-  const select = $("theme-select");
-  if (select) select.value = state.theme;
-}
-function applyFont() {
-  const classical = state.skin === "classic";
-  document.documentElement.dataset.font = classical ? state.font : "skin";
-  const select = $("font-select");
-  if (select) select.value = state.font;
-}
-
 function applyTextSize() {
   document.documentElement.dataset.textSize = String(state.textSize);
   const smaller = $("text-smaller");
@@ -1138,12 +1114,6 @@ function bindEvents() {
     applyTextSize();
   });
 
-  document.addEventListener("ec:skinchange", (event) => {
-    state.skin = event.detail.skin;
-    applyTheme();
-    applyFont();
-  });
-
   $("btn-back").addEventListener("click", () => {
     state.mode = "browse";
     state.quiz = null;
@@ -1173,16 +1143,6 @@ function bindEvents() {
 
   $("btn-quiz-next").addEventListener("click", nextQuizStep);
 
-  $("theme-select").addEventListener("change", (event) => {
-    state.theme = event.target.value;
-    storeSet("ec.theme", state.theme);
-    applyTheme();
-  });
-  $("font-select").addEventListener("change", (event) => {
-    state.font = event.target.value;
-    storeSet("ec.font", state.font);
-    applyFont();
-  });
   $("lang-toggle").addEventListener("click", () => {
     state.lang = state.lang === "ru" ? "en" : "ru";
     storeSet("ec.lang", state.lang);
@@ -1339,8 +1299,6 @@ async function init() {
   }
 
   state.quizBest = loadQuizBest();
-  applyTheme();
-  applyFont();
   applyTextSize();
   bindEvents();
   bindKeyboard();
