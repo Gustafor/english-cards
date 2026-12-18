@@ -40,7 +40,7 @@ const UI = {
   ru: {
     pageTitle: "История версий",
     title: "История версий — English Cards",
-    intro: "Как развивался сайт — коротко и по версиям. Свежая версия сверху; следующая идея помечена как план.",
+    intro: "Как развивался сайт — коротко и по версиям. Следующий план — сверху, под ним текущая версия и история.",
     current: "текущая",
     planned: "план · не реализовано",
     planDate: "предложение",
@@ -48,6 +48,8 @@ const UI = {
     author: "Автор:",
     home: "На главную",
     revisions: "История версий",
+    stats: "Статистика",
+    privacy: "Приватность",
     timelineLabel: "История версий",
     theme: "Тема",
     font: "Шрифт",
@@ -56,7 +58,7 @@ const UI = {
   en: {
     pageTitle: "Version history",
     title: "Version history — English Cards",
-    intro: "How the site evolved, version by version. The newest release is on top; the next idea is marked as a plan.",
+    intro: "How the site evolved, version by version. The next plan is on top, followed by the current release and history.",
     current: "current",
     planned: "plan · not implemented",
     planDate: "proposal",
@@ -64,6 +66,8 @@ const UI = {
     author: "Author:",
     home: "Back to cards",
     revisions: "Version history",
+    stats: "Statistics",
+    privacy: "Privacy",
     timelineLabel: "Version history",
     theme: "Theme",
     font: "Font",
@@ -73,32 +77,7 @@ const UI = {
 
 const RELEASES = [
   {
-    version: "1.7",
-    date: "2026-12-17",
-    current: true,
-    title: {
-      ru: "Учить — по порядку, перемешка только в викторине и повторе",
-      en: "Learn in order, shuffle only in the quiz and Review",
-    },
-    items: {
-      ru: [
-        "Кнопка «Учить» теперь ведёт карточки последовательно, в порядке колоды: без случайного перемешивания. Лимит новых карточек применяется к первым новым карточкам в этом порядке.",
-        "Повтор ошибок в конце сессии тоже идёт в порядке появления ошибок, без перемешивания.",
-        "«Повторить» по-прежнему перемешивает всю колоду, а викторина перемешивает вопросы и варианты ответов — это единственные места, где есть случайный порядок.",
-        "В режиме «Листать» убрана кнопка «Вразнобой»: просмотр всегда идёт последовательно; поиск и фильтр по блокам сохранены.",
-        "Версия 1.7.",
-      ],
-      en: [
-        "The Learn button now walks through cards sequentially, in deck order, with no random shuffle. The new-card limit applies to the first new cards in that order.",
-        "Mistake review at the end of a session also follows the order in which mistakes appeared, without shuffling.",
-        "Review still shuffles the whole deck, and the quiz shuffles questions and answer options — these are the only places with a random order.",
-        "The Shuffle button has been removed from Browse: browsing is always sequential; search and block filters remain.",
-        "Version 1.7.",
-      ],
-    },
-  },
-  {
-    version: "1.8",
+    version: "1.9",
     planned: true,
     title: {
       ru: "План: 5 корзин и ожившие ответы",
@@ -118,6 +97,55 @@ const RELEASES = [
         "Quiz answer animations: a character jumps or walks forward for a correct answer and reacts to a mistake; a correct streak. Implementation options (pixel sprites, Lottie/Rive, short videos) are explored in a separate project plan and are still under discussion.",
         "Remaining lightweight improvements: swipe navigation in Browse, spoken English phrases via a system voice, and a remembered translation direction.",
         "Status: proposal only, not implemented.",
+      ],
+    },
+  },
+  {
+    version: "1.8",
+    date: "2026-12-18",
+    current: true,
+    title: {
+      ru: "Приватная статистика и аккуратные обещания",
+      en: "Private analytics and honest promises",
+    },
+    items: {
+      ru: [
+        "Подготовлено подключение приватной cookieless-статистики GoatCounter: просмотры, старт «Учить», старт викторины и завершение викторины. Пока site code не вписан, внешние запросы не отправляются.",
+        "Приблизительное активное время отправляется бакетами: 0–10 с, 10–30 с, 30–60 с, 1–3 мин, 3–10 мин, 10+ мин. Это не точные секунды и не «время учёбы».",
+        "Ссылка «Статистика» в футере ведёт на noindex-страницу-переходник. Сами данные доступны только в приватном кабинете GoatCounter по логину и паролю; GitHub Action и данные в публичном репозитории не используются.",
+        "Добавлена страница «Приватность» и opt-out: при отказе скрипт аналитики не загружается. Тексты про «без аналитики / без внешних запросов» заменены на «cookieless-статистика без рекламных трекеров»; основные функции по-прежнему работают офлайн.",
+        "Версия 1.8.",
+      ],
+      en: [
+        "Private cookieless GoatCounter analytics is prepared: page views, Learn start, Quiz start and Quiz complete. While the site code is empty, no external requests are sent.",
+        "Approximate active time is sent in buckets: 0–10 s, 10–30 s, 30–60 s, 1–3 min, 3–10 min, 10+ min. It is not exact seconds and not study time.",
+        "The Statistics link in the footer opens a noindex shortcut page. The data itself is available only in the private GoatCounter dashboard with login and password; no GitHub Action or analytics data in the public repository.",
+        "Added a Privacy page and opt-out: once opted out, the analytics script is not loaded. Claims about no analytics/external requests are replaced with cookieless analytics without ad trackers; core features still work offline.",
+        "Version 1.8.",
+      ],
+    },
+  },
+  {
+    version: "1.7",
+    date: "2026-12-17",
+    title: {
+      ru: "Учить — по порядку, перемешка только в викторине и повторе",
+      en: "Learn in order, shuffle only in the quiz and Review",
+    },
+    items: {
+      ru: [
+        "Кнопка «Учить» теперь ведёт карточки последовательно, в порядке колоды: без случайного перемешивания. Лимит новых карточек применяется к первым новым карточкам в этом порядке.",
+        "Повтор ошибок в конце сессии тоже идёт в порядке появления ошибок, без перемешивания.",
+        "«Повторить» по-прежнему перемешивает всю колоду, а викторина перемешивает вопросы и варианты ответов — это единственные места, где есть случайный порядок.",
+        "В режиме «Листать» убрана кнопка «Вразнобой»: просмотр всегда идёт последовательно; поиск и фильтр по блокам сохранены.",
+        "Версия 1.7.",
+      ],
+      en: [
+        "The Learn button now walks through cards sequentially, in deck order, with no random shuffle. The new-card limit applies to the first new cards in that order.",
+        "Mistake review at the end of a session also follows the order in which mistakes appeared, without shuffling.",
+        "Review still shuffles the whole deck, and the quiz shuffles questions and answer options — these are the only places with a random order.",
+        "The Shuffle button has been removed from Browse: browsing is always sequential; search and block filters remain.",
+        "Version 1.7.",
       ],
     },
   },
@@ -347,7 +375,10 @@ function render() {
   $("footer-author-label").textContent = text("author");
   $("footer-home").textContent = text("home");
   $("footer-revisions").textContent = text("revisions");
-  $("rev-version").textContent = "v" + RELEASES[0].version;
+  $("footer-stats").textContent = text("stats");
+  $("footer-privacy").textContent = text("privacy");
+  const currentRelease = RELEASES.find((release) => release.current) || RELEASES[0];
+  $("rev-version").textContent = "v" + currentRelease.version;
   if (window.EC_SKINS) window.EC_SKINS.renderUI();
 
   const timeline = $("timeline");

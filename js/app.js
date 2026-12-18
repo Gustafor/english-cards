@@ -11,7 +11,7 @@ const TEXT_SIZE_DEFAULT = 2;
 const TEXT_SIZE_STEPS = 5;
 const QUIZ_BEST_KEY = "ec.quiz.best";
 const QUIZ_SIZE = 10; // вопросов за один раунд викторины
-const APP_VERSION = "1.7";
+const APP_VERSION = "1.8";
 const THEMES = [
   "classic", "dark", "forest", "sunset", "neon",
   "ocean", "sakura", "gameboy", "plum", "sky",
@@ -407,7 +407,10 @@ function renderHome() {
     const btnLearn = document.createElement("button");
     btnLearn.className = "btn ok";
     btnLearn.textContent = t("learn");
-    btnLearn.addEventListener("click", () => startSRS(row.id, false));
+    btnLearn.addEventListener("click", () => {
+      if (window.EC_ANALYTICS) window.EC_ANALYTICS.track("ec_learn_start");
+      startSRS(row.id, false);
+    });
     const btnRepeat = document.createElement("button");
     btnRepeat.className = "btn";
     btnRepeat.textContent = t("repeat");
@@ -419,7 +422,10 @@ function renderHome() {
     const btnQuiz = document.createElement("button");
     btnQuiz.className = "btn quiz";
     btnQuiz.textContent = t("quiz");
-    btnQuiz.addEventListener("click", () => startQuiz(row.id));
+    btnQuiz.addEventListener("click", () => {
+      if (window.EC_ANALYTICS) window.EC_ANALYTICS.track("ec_quiz_start");
+      startQuiz(row.id);
+    });
     actions.append(btnLearn, btnRepeat, btnBrowse);
     if (stats.unique >= 2) actions.append(btnQuiz);
 
@@ -1010,6 +1016,7 @@ function finishQuiz() {
   quiz.answered = false;
   quiz.picked = null;
   quiz.options = [];
+  if (window.EC_ANALYTICS) window.EC_ANALYTICS.track("ec_quiz_complete");
 }
 
 function nextQuizStep() {
